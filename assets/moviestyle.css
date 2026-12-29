@@ -1,22 +1,4 @@
-/* Movie gallery specific styles */
-:root {
-  --card-border-color: rgba(0, 0, 0, 0.05);
-  --card-hover-shadow: rgba(0, 0, 0, 0.15);
-}
-
-main.movie-gallery {
-  margin-left: var(--sidebar-width);
-  padding: 4rem var(--side-padding);
-  box-sizing: border-box;
-  width: calc(100% - var(--sidebar-width));
-  max-width: 1500px;
-  margin-right: auto;
-}
-
-main.movie-gallery p a {
-  text-decoration: underline;
-}
-
+/* Movie gallery. The column is in globalstyles.css. */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -27,10 +9,10 @@ main.movie-gallery p a {
   display: flex;
   flex-direction: column;
   background: var(--color-bg);
-  border: 1px solid var(--card-border-color);
-  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-soft);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
   opacity: 0;
@@ -39,7 +21,7 @@ main.movie-gallery p a {
 
 .movie-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px var(--card-hover-shadow);
+  box-shadow: var(--shadow-strong);
 }
 
 .movie-card.is-target {
@@ -73,7 +55,7 @@ main.movie-gallery p a {
 
 .movie-info p {
   margin: 0;
-  font-size: var(--font-size-card-text);
+  font-size: var(--font-size-meta);
   color: var(--color-meta);
 }
 
@@ -91,8 +73,8 @@ main.movie-gallery p a {
 .lightbox-content {
   max-width: 90%;
   max-height: 90vh;
-  border-radius: 8px;
-  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
   object-fit: contain;
   transition: transform 0.3s ease;
 }
@@ -117,52 +99,9 @@ main.movie-gallery p a {
   opacity: 1;
 }
 
-@media (max-width: 1024px) {
-  .movie-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  main.movie-gallery {
-    margin-left: 170px;
-    width: calc(100% - 170px);
-    padding: 3rem 1.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  main.movie-gallery {
-    margin-left: 160px;
-    width: calc(100% - 160px);
-    padding: 2.5rem 1.2rem;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 600px) {
   .movie-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
-  }
-}
-
-@media (max-width: 600px) {
-  main.movie-gallery {
-    margin: 0 auto;
-    width: 100%;
-    padding: 2rem 1rem calc(4.75rem + env(safe-area-inset-bottom, 0px));
-    max-width: 100%;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

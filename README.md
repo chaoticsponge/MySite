@@ -12,6 +12,8 @@ flyctl deploy --remote-only
 
 - All CSS lives under `assets/`
 - When adding new stylesheets, drop them in `assets/` and reference them with relative paths from root.
+- `assets/globalstyles.css` holds the shared colours, text sizes, corners, shadows and the page column. Page stylesheets only add what is unique to that page.
+- Browsers keep stylesheets for up to four hours. When you change one, bump the `?v=` date on the stylesheet links in every page.
 - If you relocate or rename a stylesheet, run `rg -n "old-name.css"` to update every `link` tag so pages don’t keep pointing at stale paths.
 - https://icones.js.org/ rounded material
 
