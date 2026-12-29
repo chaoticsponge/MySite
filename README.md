@@ -23,6 +23,12 @@ flyctl deploy --remote-only
 - When creating a new page, stick to this format and keep it under the appropriate section folder (`blog/`, `travel/`, etc.).
 - If an existing page must be renamed, update the filename plus every internal link (run `rg -n "old-name"`), and double-check `sitemap.xml` so search engines get the new path.
 
+## Home page photo grid
+
+- `scripts/home-photo.js` colours the page grid with a photo and `assets/home.css` styles it. A different photo shows on each visit.
+- To add a photo, follow the steps at the top of the script. Photos live in `assets/home/`.
+- When you change either file, bump its `?v=` date in `index.html`.
+
 # Adding Photos Pipeline:
 
 1. gen alt text

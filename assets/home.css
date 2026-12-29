@@ -1,0 +1,136 @@
+/* Home page photo grid: the background grid takes the colours of a photo.
+   Drawn by /scripts/home-photo.js. Squares are 40px, like the page grid. */
+
+.landing-page {
+  --home-accent: var(--color-text);
+}
+
+.landing-page .page-wrapper {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.landing-page .article-container {
+  pointer-events: auto;
+}
+
+.landing-page .article-container a {
+  text-decoration-color: var(--home-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* Small screens: a band of squares above the name */
+.home-photo {
+  position: relative;
+  z-index: 1;
+  margin-left: var(--sidebar-width);
+}
+
+.home-photo-canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+  cursor: pointer;
+}
+
+.home-photo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin: 0.75rem var(--side-padding) 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-meta);
+}
+
+.home-photo-caption {
+  color: var(--color-meta);
+}
+
+.home-photo-controls button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.home-photo-controls button:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Without the script there is nothing to show */
+.home-photo:not(.is-ready) .home-photo-controls {
+  visibility: hidden;
+}
+
+@media (max-width: 860px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .home-photo {
+    margin-left: 0;
+  }
+}
+
+/* Wide screens: the squares fill the empty space beside the text */
+@media (min-width: 1240px) and (min-height: 501px) {
+  .landing-page {
+    --content-width: 640px;
+  }
+
+  /* The name is wider than the text column: keep it and its caret on one line */
+  .landing-page .typed-name {
+    max-width: none;
+  }
+
+  .home-photo {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 840px; /* the script moves this to the end of the name */
+    margin: 0;
+  }
+
+  .home-photo-canvas {
+    height: 100%;
+  }
+
+  .home-photo-controls {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    white-space: nowrap;
+  }
+}
+
+/* Not enough room for the caption beside the buttons */
+@media (min-width: 1240px) and (max-width: 1379px) and (min-height: 501px) {
+  .home-photo-caption {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-photo-caption {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-photo-controls button {
+    transition: none;
+  }
+}

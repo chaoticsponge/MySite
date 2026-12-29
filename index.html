@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/style.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/home.css?v=20261229" />
+  <script src="/scripts/home-photo.js?v=20261229" defer></script>
 
   <meta name="description" content="Emmanuel Rodriguez writes practical guides about cybersecurity and technology, alongside travel stories, photography, and software projects." />
   <link rel="canonical" href="https://emmr.me/" />
@@ -118,6 +120,16 @@
     <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
     <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
   </button>
+
+  <!-- Photo grid, drawn by /scripts/home-photo.js -->
+  <div class="home-photo">
+    <canvas class="home-photo-canvas" aria-hidden="true"></canvas>
+    <div class="home-photo-controls">
+      <span class="home-photo-caption" aria-live="polite"></span>
+      <button type="button" data-photo-show>Show the photo</button>
+      <button type="button" data-photo-next>Next photo</button>
+    </div>
+  </div>
 
   <div class="page-wrapper">
     <main class="article-container">
