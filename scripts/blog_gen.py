@@ -2,6 +2,7 @@ import os
 import re
 from datetime import datetime
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 
 # -------------------------------
@@ -22,6 +23,7 @@ BLOG_SOURCES = [
 ]
 
 DEFAULT_AUTHOR = "Emmanuel Rodriguez"
+WORDS_PER_MINUTE = 200
 SECTION_LABELS = {
     "blog": "Tech",
     "travel": "Travel",
@@ -364,14 +366,54 @@ def update_article_page(path):
     else:
         print(f"[{path.relative_to(BASE_DIR).as_posix()}] - article metadata unchanged")
 
+class ArticleTextParser(HTMLParser):
+    """Collect the visible text inside every <article> on a page."""
+
+    SKIPPED_TAGS = {"script", "style", "nav"}
+
+    def __init__(self):
+        super().__init__()
+        self.in_article = False
+        self.skip_depth = 0
+        self.chunks = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "article":
+            self.in_article = True
+        elif tag in self.SKIPPED_TAGS:
+            self.skip_depth += 1
+
+    def handle_endtag(self, tag):
+        # </main> also ends an article, in case its closing tag is missing.
+        if tag in ("article", "main"):
+            self.in_article = False
+        elif tag in self.SKIPPED_TAGS and self.skip_depth:
+            self.skip_depth -= 1
+
+    def handle_data(self, data):
+        if self.in_article and not self.skip_depth:
+            self.chunks.append(data)
+
+
+def count_article_words(html):
+    """Count words a reader sees in the article, ignoring stand-alone symbols."""
+    parser = ArticleTextParser()
+    parser.feed(html)
+    parser.close()
+    return sum(
+        any(char.isalnum() for char in word)
+        for word in " ".join(parser.chunks).split()
+    )
+
+
 def estimate_reading_time(file_path):
-    """Estimate reading time based on word count (60 wpm)."""
+    """Estimate reading time from the visible article text."""
     try:
         with open(file_path, "r", encoding="utf-8") as f:
-            html = f.read()
-        text = re.sub(r"<[^>]+>", " ", html)
-        words = len(re.findall(r"\b\w+\b", text))
-        minutes = max(1, int(round(words / 60)))
+            words = count_article_words(f.read())
+        if not words:
+            return ""
+        minutes = max(1, int(round(words / WORDS_PER_MINUTE)))
         return f"{minutes} min read"
     except Exception:
         return ""

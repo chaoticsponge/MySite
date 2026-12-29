@@ -49,13 +49,15 @@ export default class RSS {
 			await fspromises.writeFile(`${folderName}/index.md`, postContent).catch((err) => {
 				return console.error(err);
 			});
-		
+		}
 
+		// Also retries posters whose download failed on an earlier run
+		if (!fs.existsSync(coverImageFileName)) {
 			try {
 				const body = await got(imagePath, { responseType: 'buffer', resolveBodyOnly: true });
 				await fspromises.writeFile(coverImageFileName, body, 'binary');
 			} catch (err) {
-				if (err.response.statusCode === 404) {
+				if (err.response?.statusCode === 404) {
 					console.log('Got a 404, failed to write file!');
 				} else {
 					console.log(err);

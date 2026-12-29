@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects. Paths are case-sensitive.
+
+# Retired mixed-case article addresses
+/Blog/TryHackMe-guide /blog/tryhackme-guide 301
+/travel/Singapore_DJ-POV /travel/singapore-dj-pov 301
+/travel/Singapore_DJ-POV.html /travel/singapore-dj-pov 301
+
+# Folder addresses that have no page of their own
+/blog /blogpage 301
+/blog/ /blogpage 301
+/educational /blogpage 301
+/educational/ /blogpage 301
+/travel /blogpage 301
+/travel/ /blogpage 301
+/movies /movies/movies 301
+/movies/ /movies/movies 301
+
+# Any other capitalised /Blog/ address (pattern rules go last)
+/Blog/* /blog/:splat 301

@@ -1,6 +1,5 @@
 import os
 import json
-from datetime import datetime, timezone
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,6 +28,7 @@ class PageMetadataParser(HTMLParser):
         super().__init__()
         self.canonical = None
         self.modified_time = None
+        self.published_time = None
         self.noindex = False
         self._in_json_ld = False
         self._json_ld_parts = []
@@ -68,20 +68,22 @@ class PageMetadataParser(HTMLParser):
             return
 
         if not self.modified_time:
-            self.modified_time = find_date_modified(structured_data)
+            self.modified_time = find_schema_date(structured_data, "dateModified")
+        if not self.published_time:
+            self.published_time = find_schema_date(structured_data, "datePublished")
 
 
-def find_date_modified(value):
+def find_schema_date(value, key):
     if isinstance(value, dict):
-        if value.get("dateModified"):
-            return value["dateModified"]
+        if value.get(key):
+            return value[key]
         for child in value.values():
-            result = find_date_modified(child)
+            result = find_schema_date(child, key)
             if result:
                 return result
     elif isinstance(value, list):
         for child in value:
-            result = find_date_modified(child)
+            result = find_schema_date(child, key)
             if result:
                 return result
     return None
@@ -109,15 +111,13 @@ def page_metadata(file_path):
     if parsed_url.scheme not in {"http", "https"} or parsed_url.netloc != "emmr.me":
         raise ValueError(f"Invalid canonical URL in {file_path}: {url}")
 
-    if parser.modified_time:
-        last_modified = parser.modified_time[:10]
-    else:
-        modified_timestamp = file_path.stat().st_mtime
-        last_modified = datetime.fromtimestamp(
-            modified_timestamp, timezone.utc
-        ).strftime("%Y-%m-%d")
-
-    return url, last_modified
+    # Only use dates stated on the page. File times change on every copy or
+    # checkout, and search engines ignore lastmod when it is unreliable.
+    # A publish date only describes articles, not top-level pages that keep changing.
+    stated_date = parser.modified_time
+    if not stated_date and file_path.parent != BASE_DIR:
+        stated_date = parser.published_time
+    return url, stated_date[:10] if stated_date else None
 
 
 def generate_sitemap():
@@ -163,7 +163,8 @@ def generate_sitemap():
         for url, last_modified in sorted(pages.items()):
             f.write("  <url>\n")
             f.write(f"    <loc>{escape(url)}</loc>\n")
-            f.write(f"    <lastmod>{last_modified}</lastmod>\n")
+            if last_modified:
+                f.write(f"    <lastmod>{last_modified}</lastmod>\n")
             f.write("    <changefreq>monthly</changefreq>\n")
             f.write("    <priority>0.6</priority>\n")
             f.write("  </url>\n")
