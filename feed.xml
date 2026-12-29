@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Emmanuel Rodriguez's blog</title>
+    <link>https://emmr.me/blogpage</link>
+    <description>Practical cybersecurity and technology guides, educational explainers, and first-hand travel stories.</description>
+    <language>en</language>
+    <atom:link href="https://emmr.me/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Self-Hosted Raspberry Pi Cloud: Nextcloud + Ente Photos Setup Guide</title>
+      <link>https://emmr.me/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide</link>
+      <guid>https://emmr.me/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>tech</category>
+      <description>Build a private Raspberry Pi cloud with Nextcloud and Ente Photos using encrypted storage, Docker, Caddy HTTPS, automated backups, and security hardening.</description>
+    </item>
+    <item>
+      <title>Singapore Travel Itinerary: Food, Art and Attractions</title>
+      <link>https://emmr.me/travel/singapore-dj-pov</link>
+      <guid>https://emmr.me/travel/singapore-dj-pov</guid>
+      <pubDate>Sun, 12 Jul 2026 00:00:00 GMT</pubDate>
+      <dc:creator>DJ</dc:creator>
+      <category>travel</category>
+      <description>DJ's Singapore trip through the Jewel, Tampines, Orchard, cat art jamming, high tea, local food, and stamp rallies.</description>
+    </item>
+    <item>
+      <title>What Is Blockchain? A Dummies Guide</title>
+      <link>https://emmr.me/educational/what-is-blockchain</link>
+      <guid>https://emmr.me/educational/what-is-blockchain</guid>
+      <pubDate>Sun, 12 Jul 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>educational</category>
+      <category>blockchain</category>
+      <category>tech</category>
+      <description>A beginner-friendly guide to blockchain: what it is, how blocks and transactions work, why decentralization matters, and what blockchains are actually useful for.</description>
+    </item>
+    <item>
+      <title>Why Is Quantum Computing a Threat to Encryption?</title>
+      <link>https://emmr.me/educational/quantum-computing</link>
+      <guid>https://emmr.me/educational/quantum-computing</guid>
+      <pubDate>Sun, 14 Jun 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>educational</category>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>Learn why quantum computing threatens public-key encryption, what it means for Bitcoin and Signal, and how post-quantum cryptography reduces the risk.</description>
+    </item>
+    <item>
+      <title>Understanding Metasploit: What It Is, What It Does, and Why It Still Matters</title>
+      <link>https://emmr.me/blog/metasploit</link>
+      <guid>https://emmr.me/blog/metasploit</guid>
+      <pubDate>Sat, 11 Apr 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>A practical overview of Metasploit, what it is used for, how it fits into offensive security work, and why defenders still need to understand it.</description>
+    </item>
+    <item>
+      <title>Shodan Beginner Guide: Auditing Exposed Services in Your Own Lab</title>
+      <link>https://emmr.me/blog/shodan-beginner-guide</link>
+      <guid>https://emmr.me/blog/shodan-beginner-guide</guid>
+      <pubDate>Sat, 11 Apr 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>A practical introduction to Shodan for defensive learning. Learn how to search for exposed services, inspect your own public IP, identify IP cameras, and verify whether authentication is enabled.</description>
+    </item>
+    <item>
+      <title>The System That Lets America Spend Without Paying (Yet)</title>
+      <link>https://emmr.me/educational/us-economy-overview</link>
+      <guid>https://emmr.me/educational/us-economy-overview</guid>
+      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>educational</category>
+      <description>A clear guide to the yen carry trade, the petrodollar system, US deficits, Japanese rate shifts, and how pressure in the Middle East can reshape global capital flows.</description>
+    </item>
+    <item>
+      <title>Zero-Knowledge Proofs Explained</title>
+      <link>https://emmr.me/educational/zero-knowledge-proofs</link>
+      <guid>https://emmr.me/educational/zero-knowledge-proofs</guid>
+      <pubDate>Fri, 27 Mar 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>educational</category>
+      <category>blockchain</category>
+      <category>tech</category>
+      <description>A clear beginner-friendly guide to zero-knowledge proofs: what they are, how they work, why they matter, and where zkSNARKs, zkSTARKs, and ZK rollups fit in.</description>
+    </item>
+    <item>
+      <title>Cebu Travel Guide: Oslob, Sumilon Island and Tumalog Falls</title>
+      <link>https://emmr.me/travel/cebu-philippines</link>
+      <guid>https://emmr.me/travel/cebu-philippines</guid>
+      <pubDate>Mon, 24 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>travel</category>
+      <description>Long weekend in Cebu, Philippines: whale sharks in Oslob, Sumilon Island’s bright beaches, icy Tumalog Falls, historic Cuartel ruins, Simala Church, and food stops from Jollibee to lechon.</description>
+    </item>
+    <item>
+      <title>Perhentian Islands Travel Guide: Diving, Snorkelling and Where to Stay</title>
+      <link>https://emmr.me/travel/perhentian-malaysia</link>
+      <guid>https://emmr.me/travel/perhentian-malaysia</guid>
+      <pubDate>Wed, 19 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>travel</category>
+      <description>Exploring Perhentian Islands, Malaysia: learning to dive with Anti-Gravity Divers, staying at Sha-Ri La Resort, snorkelling vibrant reefs, and enjoying laid-back island nightlife.</description>
+    </item>
+    <item>
+      <title>DVWA Beginner Guide: What I Learned from Web Security Practice</title>
+      <link>https://emmr.me/blog/dvwa</link>
+      <guid>https://emmr.me/blog/dvwa</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>Hands-on guide to DVWA (Damn Vulnerable Web App): safe setup, practical learning path, and tips to turn vulnerable-app practice into portfolio-ready writeups for beginners.</description>
+    </item>
+    <item>
+      <title>Self-hosting Git using Gitea on Raspberry Pi</title>
+      <link>https://emmr.me/blog/gitea-setup</link>
+      <guid>https://emmr.me/blog/gitea-setup</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>tech</category>
+      <description>Step-by-step guide to self-host Git with Gitea on a Raspberry Pi. Learn to install Gitea, configure MariaDB, set permissions, and host your own lightweight Git server.</description>
+    </item>
+    <item>
+      <title>Free Resources to Learn Cybersecurity</title>
+      <link>https://emmr.me/blog/learning-cybersecurity</link>
+      <guid>https://emmr.me/blog/learning-cybersecurity</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>Discover the best free cybersecurity learning resources in 2025, from hands-on labs like TryHackMe and Hack The Box to courses from MIT, SANS, and more.</description>
+    </item>
+    <item>
+      <title>How I Used TryHackMe to Learn Cybersecurity</title>
+      <link>https://emmr.me/blog/tryhackme-guide</link>
+      <guid>https://emmr.me/blog/tryhackme-guide</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>Learn cybersecurity hands-on with TryHackMe! A beginner-friendly 8-week roadmap for fresh grads, from guided labs to building a real portfolio recruiters notice.</description>
+    </item>
+    <item>
+      <title>Wireshark Beginner Guide: Filters, Captures and Traffic Analysis</title>
+      <link>https://emmr.me/blog/wireshark</link>
+      <guid>https://emmr.me/blog/wireshark</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>cybersecurity</category>
+      <category>tech</category>
+      <description>Beginner-friendly Wireshark guide covering installation, key terms, common display filters, packet capture basics, and simple traffic analysis workflows.</description>
+    </item>
+    <item>
+      <title>Why Singapore Is So Walkable: Architecture, Accessibility and Green Spaces</title>
+      <link>https://emmr.me/travel/singapore</link>
+      <guid>https://emmr.me/travel/singapore</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>travel</category>
+      <description>A personal reflection on Singapore's architecture, walkability, and accessibility, highlighting how modern skyscrapers, green spaces, and disability-friendly design make the city feel livable and inspiring.</description>
+    </item>
+    <item>
+      <title>Git Commands for Beginners: A Practical Push, Pull and Branch Guide</title>
+      <link>https://emmr.me/blog/git4dummies</link>
+      <guid>https://emmr.me/blog/git4dummies</guid>
+      <pubDate>Tue, 04 Nov 2025 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>tech</category>
+      <description>Git commands cheat sheet for beginners that helps you push stable versions, undo mistakes, manage branches, and connect to GitHub or GitLab quickly.</description>
+    </item>
+  </channel>
+</rss>

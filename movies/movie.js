@@ -48,9 +48,9 @@ async function renderMovies() {
 
   grid.innerHTML = movies
     .map(
-      m => `
+      (m, i) => `
       <div class="movie-card">
-        <img src="${m.cover_image}" alt="${m.display_title || m.title}">
+        <img src="${m.cover_image}" alt="${m.display_title || m.title}"${i < 4 ? '' : ' loading="lazy"'}>
         <div class="movie-info">
           <h3>${m.display_title || m.title} (${m.release_year || ''})</h3>
           <p>${m.watched_date ? new Date(m.watched_date).toLocaleDateString() : ''}</p>

@@ -1,7 +1,7 @@
 import os
 import re
 from datetime import datetime
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -24,6 +24,7 @@ BLOG_SOURCES = [
 
 DEFAULT_AUTHOR = "Emmanuel Rodriguez"
 WORDS_PER_MINUTE = 200
+FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez\'s blog" href="/feed.xml" />'
 SECTION_LABELS = {
     "blog": "Tech",
     "travel": "Travel",
@@ -140,9 +141,9 @@ def extract_schema_value(html, key):
 def extract_author_name(html):
     """Extract author name from JSON-LD, falling back to the site default."""
     author_block = re.search(
-        r'"author"\s*:\s*\{{.*?"name"\s*:\s*"([^"]+)"',
+        r'"author"\s*:\s*\{[^{}]*?"name"\s*:\s*"([^"]+)"',
         html,
-        re.IGNORECASE | re.DOTALL,
+        re.IGNORECASE,
     )
     if author_block:
         return author_block.group(1).strip()
@@ -202,6 +203,31 @@ def sync_schema_main_entity(html, absolute_url):
     )
 
 
+def ensure_author_meta(html):
+    """Add the author tag when missing, naming the author from the JSON-LD."""
+    if re.search(r'<meta name="author"', html):
+        return html
+    author_html = f'  <meta name="author" content="{escape(extract_author_name(html))}" />'
+    return re.sub(
+        r'(<meta name="description"[^>]*>)',
+        lambda match: f"{match.group(1)}\n{author_html}",
+        html,
+        count=1,
+    )
+
+
+def ensure_feed_link(html):
+    """Let browsers and feed readers find the RSS feed from any article."""
+    if 'type="application/rss+xml"' in html:
+        return html
+    return re.sub(
+        r'(<link rel="canonical" href="[^"]+" ?/?>)',
+        lambda match: f"{match.group(1)}\n  {FEED_LINK}",
+        html,
+        count=1,
+    )
+
+
 def ensure_article_url_meta(html, path):
     """Ensure article pages expose canonical and og:url for the clean public URL."""
     absolute_url = to_absolute_url(path.relative_to(BASE_DIR).as_posix())
@@ -210,7 +236,7 @@ def ensure_article_url_meta(html, path):
 
     if re.search(r'<link rel="canonical" href="[^"]+" ?/?>', html):
         html = re.sub(
-            r'<link rel="canonical" href="[^"]+" ?/?>',
+            r'[ \t]*<link rel="canonical" href="[^"]+" ?/?>',
             canonical_html,
             html,
             count=1,
@@ -225,7 +251,7 @@ def ensure_article_url_meta(html, path):
 
     if re.search(r'<meta property="og:url" content="[^"]+" ?/?>', html):
         html = re.sub(
-            r'<meta property="og:url" content="[^"]+" ?/?>',
+            r'[ \t]*<meta property="og:url" content="[^"]+" ?/?>',
             og_url_html,
             html,
             count=1,
@@ -309,6 +335,8 @@ def update_article_page(path):
     html = path.read_text(encoding="utf-8")
     original = html
     html = ensure_article_url_meta(html, path)
+    html = ensure_author_meta(html)
+    html = ensure_feed_link(html)
     html = ensure_article_reader_script(html)
     html = ensure_mobile_nav_script(html)
     html = ensure_command_palette_script(html)
@@ -317,7 +345,7 @@ def update_article_page(path):
 
     if re.search(r'<nav class="article-breadcrumbs" aria-label="Breadcrumb">.*?</nav>', html, re.DOTALL):
         html = re.sub(
-            r'<nav class="article-breadcrumbs" aria-label="Breadcrumb">.*?</nav>',
+            r'[ \t]*<nav class="article-breadcrumbs" aria-label="Breadcrumb">.*?</nav>',
             breadcrumb_html,
             html,
             count=1,
@@ -325,8 +353,8 @@ def update_article_page(path):
         )
     else:
         html = re.sub(
-            r"(<article>\s*)",
-            r"\1" + breadcrumb_html + "\n\n",
+            r"(<article>)",
+            r"\1\n" + breadcrumb_html + "\n",
             html,
             count=1,
         )
@@ -345,7 +373,7 @@ def update_article_page(path):
 
     if re.search(r'<p class="article-meta">.*?</p>', html, re.DOTALL):
         html = re.sub(
-            r'<p class="article-meta">.*?</p>',
+            r'[ \t]*<p class="article-meta">.*?</p>',
             article_meta_html,
             html,
             count=1,
@@ -353,8 +381,8 @@ def update_article_page(path):
         )
     else:
         html = re.sub(
-            r"(<h1[^>]*>.*?</h1>\s*)",
-            r"\1" + article_meta_html + "\n\n",
+            r"(<h1[^>]*>.*?</h1>)",
+            r"\1\n" + article_meta_html,
             html,
             count=1,
             flags=re.DOTALL,
@@ -530,7 +558,7 @@ def update_blogpage():
 
         if not folder.exists():
             continue
-        for file in os.listdir(folder):
+        for file in sorted(os.listdir(folder)):
             if not file.endswith(".html") or "template" in file.lower():
                 continue
 

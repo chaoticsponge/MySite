@@ -27,6 +27,7 @@ def main():
 
     python = sys.executable
     run_step("Update article metadata and blog listing", [python, "scripts/blog_gen.py"])
+    run_step("Generate RSS feed", [python, "scripts/feed_gen.py"])
     run_step("Generate sitemap", [python, "scripts/sitemap_gen.py"])
 
     if not args.skip_diff_check:

@@ -28,6 +28,7 @@ flyctl deploy --remote-only
 1. gen alt text
 2. Crop to square
 3. ImgOptim
+4. Add `width` and `height` to the `<img>` tag, plus `loading="lazy"` unless it is visible when the page opens
 
 ## Article publishing checklist
 
@@ -39,14 +40,13 @@ Use this before uploading a new article:
   - `travel/` for travel posts
 - [ ] Add a unique `<title>` and matching page `<h1>`.
 - [ ] Add a concise `<meta name="description">` describing the article.
-- [ ] Add `<meta name="author" content="Emmanuel Rodriguez">`.
 - [ ] Set the clean canonical URL, without `.html`, in `<link rel="canonical">`.
 - [ ] Add Open Graph metadata: `og:type`, `og:title`, `og:description`, `og:url`, and `og:site_name`.
 - [ ] Add Twitter metadata: `twitter:card`, `twitter:title`, and `twitter:description`.
 - [ ] Add or update the Article JSON-LD fields: `headline`, `description`, `url`, `author`, `datePublished`, `dateModified`, and `mainEntityOfPage`.
 - [ ] Give every meaningful image descriptive `alt` text and use an empty `alt=""` only for decorative images.
 - [ ] Check that internal links use clean root-relative URLs, for example `/blog/my-article`.
-- [ ] Run `python3 scripts/publish.py` to add the article to the blog page, calculate reading time, add breadcrumbs/byline information, infer filter topics, regenerate the sitemap, and check the diff for whitespace errors.
+- [ ] Run `python3 scripts/publish.py` to add the article to the blog page and the RSS feed (`feed.xml`), add the author tag from the JSON-LD, calculate reading time, add breadcrumbs/byline information, infer filter topics, regenerate the sitemap, and check the diff for whitespace errors.
 - [ ] Confirm the generated article has the expected filter topics on `blogpage.html`.
 - [ ] Confirm the clean article URL appears in `sitemap.xml`.
 - [ ] Preview locally with `python3 scripts/dev_server.py` and check desktop, mobile, light mode, and dark mode.
