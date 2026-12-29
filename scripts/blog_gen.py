@@ -11,10 +11,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 BLOG_PAGE = BASE_DIR / "blogpage.html"
 
-ICON_IT = "https://api.iconify.design/tabler:device-laptop.svg?color=%23406B38"
-ICON_TRAVEL = "https://api.iconify.design/mdi:airplane.svg?color=%235DADE2"
-ICON_LEARNING = "https://api.iconify.design/tabler:pencil.svg?color=%23fb8c00"
-PIN_ICON = "https://api.iconify.design/pajamas:thumbtack-solid.svg?color=%23F8C471"
+ICON_IT = "/assets/icons/laptop.svg"
+ICON_TRAVEL = "/assets/icons/airplane.svg"
+ICON_LEARNING = "/assets/icons/pencil.svg"
+PIN_ICON = "/assets/icons/pin.svg"
 
 BLOG_SOURCES = [
     {"path": BASE_DIR / "blog", "icon": ICON_IT},

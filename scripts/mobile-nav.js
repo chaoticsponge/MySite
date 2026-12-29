@@ -49,7 +49,7 @@
     nav.setAttribute("aria-label", "Article navigation");
     nav.innerHTML = `
       <a class="mobile-reading-link mobile-reading-prev" aria-label="Previous article">
-        <img src="https://api.iconify.design/material-symbols:chevron-left-rounded.svg" alt="" aria-hidden="true">
+        <img src="/assets/icons/chevron-left-rounded.svg" alt="" aria-hidden="true">
       </a>
       <a class="mobile-reading-center" href="/blogpage" aria-label="Back to all articles">
         <span class="mobile-reading-label">Reading progress</span>
@@ -58,7 +58,7 @@
         </span>
       </a>
       <a class="mobile-reading-link mobile-reading-next" aria-label="Next article">
-        <img src="https://api.iconify.design/material-symbols:chevron-right-rounded.svg" alt="" aria-hidden="true">
+        <img src="/assets/icons/chevron-right-rounded.svg" alt="" aria-hidden="true">
       </a>`;
     sidebar.appendChild(nav);
     sidebar.classList.add("has-reading-nav");
