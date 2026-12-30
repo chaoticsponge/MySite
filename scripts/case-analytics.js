@@ -54,7 +54,7 @@
       ["Address", "https://example.com" + raw, storedPath(raw)],
       ["Browser", navigator.userAgent, device()],
       ["IP address", "Kept, with no end date", "Kept for 7 days by default"],
-      ["Place", "Country and city", null],
+      ["Place", "Country and city", "One added to the country’s monthly total"],
       ["Who you are", "An ID that never expires", "A random ID that expires after 90 days"]
     ];
     body.replaceChildren(...rows.map(function (row) {

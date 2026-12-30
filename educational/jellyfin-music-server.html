@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
+
+  <title>How to Set Up a Jellyfin Music Server on a Raspberry Pi</title>
+  <meta name="description" content="Stream your own music from a Raspberry Pi with Jellyfin, and let Lidarr, slskd and Soularr fill in missing albums. Every command is ready to copy." />
+  <meta name="author" content="Emmanuel Rodriguez" />
+  <link rel="canonical" href="https://emmr.me/educational/jellyfin-music-server" />
+  <link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez's blog" href="/feed.xml" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="How to Set Up a Jellyfin Music Server on a Raspberry Pi" />
+  <meta property="og:description" content="Stream your own music from a Raspberry Pi with Jellyfin, and let Lidarr, slskd and Soularr fill in missing albums. Every command is ready to copy." />
+  <meta property="og:url" content="https://emmr.me/educational/jellyfin-music-server" />
+  <meta property="og:site_name" content="emmr.me" />
+  <meta property="og:image" content="https://emmr.me/assets/og/jellyfin-music-server.png" />
+  <meta property="og:image:alt" content="Title card for How to Set Up a Jellyfin Music Server on a Raspberry Pi, with a drawing of a record above a circuit board." />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Set Up a Jellyfin Music Server on a Raspberry Pi" />
+  <meta name="twitter:description" content="Stream your own music from a Raspberry Pi with Jellyfin, and let Lidarr, slskd and Soularr fill in missing albums. Every command is ready to copy." />
+  <meta name="twitter:image" content="https://emmr.me/assets/og/jellyfin-music-server.png" />
+
+  <script>
+    (function () {
+      var key = "theme";
+      var stored = "";
+      try {
+        stored = localStorage.getItem(key);
+      } catch (e) {}
+      var prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+
+  <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="/favicon/favicon-196x196.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Set Up a Jellyfin Music Server on a Raspberry Pi",
+  "description": "Stream your own music from a Raspberry Pi with Jellyfin, and let Lidarr, slskd and Soularr fill in missing albums. Every command is ready to copy.",
+  "url": "https://emmr.me/educational/jellyfin-music-server",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuel Rodriguez"
+  },
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "publisher": {
+    "@type": "Organization",
+    "name": "emmr.me"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://emmr.me/educational/jellyfin-music-server"
+  }
+}
+  </script>
+</head>
+
+<body class="home-page">
+  <nav class="sidebar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/aboutme">About Me</a></li>
+      <li><a href="/blogpage">Blog</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/photos">Photos</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="/" title="Home">
+        <img src="/assets/icons/home-rounded.svg" alt="Home icon" width="24" height="24" />
+      </a>
+      <a href="/aboutme" title="About Me">
+        <img src="/assets/icons/account-box.svg" alt="About Me icon" width="24" height="24" />
+        <span>About Me</span>
+      </a>
+      <a href="/blogpage" title="Blog">
+        <img src="/assets/icons/edit-square-rounded.svg" alt="Blog icon" width="24" height="24" />
+      </a>
+      <a href="/projects" title="Projects">
+        <img src="/assets/icons/github-box.svg" alt="Projects icon" width="24" height="24" />
+        <span>Projects</span>
+      </a>
+      <a href="/photos" title="Photos">
+        <img src="/assets/icons/android-camera.svg" alt="Photos icon" width="24" height="24" />
+      </a>
+      <a href="https://t.me/spongier" target="_blank" rel="noopener noreferrer" title="Telegram">
+        <img src="/assets/icons/telegram.svg" alt="Telegram icon" width="24" height="24" />
+        <span>Telegram</span>
+      </a>
+      <a href="https://linkedin.com/in/emmrod19" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+        <img src="/assets/icons/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
+    <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
+  </button>
+
+  <div class="page-wrapper">
+    <main class="article-container">
+      <article>
+        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blogpage">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span>Educational</span>
+        </nav>
+
+<h1>How to Set Up a Jellyfin Music Server on a Raspberry Pi</h1>
+        <p class="article-meta">By Emmanuel Rodriguez • Published December 30, 2026 • Updated December 30, 2026</p>
+<p>This guide turns a Raspberry Pi into a music server for your whole family. Jellyfin plays the music. Lidarr keeps track of the albums you want, and slskd and Soularr go and look for them.</p>
+<p>You can stop after step 5 if you only want to stream music you already have. Steps 6 to 8 add the automatic part.</p>
+<blockquote>
+<p><strong>Only download and share music you have the right to.</strong> slskd connects to Soulseek, a file sharing network, and much of what is on it is copyrighted. The tools don’t check that for you.</p>
+</blockquote>
+<h2>What each part does</h2>
+<ul>
+<li><strong>Jellyfin</strong> streams your library to phones, computers and speakers.</li>
+<li><strong>Lidarr</strong> knows which albums you have and which are missing.</li>
+<li><strong>slskd</strong> searches and downloads from Soulseek.</li>
+<li><strong>Soularr</strong> passes Lidarr’s missing albums to slskd, then tells Lidarr when they arrive.</li>
+<li><strong>Caddy</strong> gives Jellyfin a secure web address, so it works away from home.</li>
+</ul>
+<h2>What you need</h2>
+<ul>
+<li>A Raspberry Pi 4 or 5 with 64-bit Raspberry Pi OS.</li>
+<li>A drive for the music. My <a href="/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide">Raspberry Pi cloud guide</a> shows how to set up encrypted drives.</li>
+<li>Docker with Docker Compose. Step 4 of the same guide installs it.</li>
+<li>For listening away from home: a domain name, and a router where you can forward ports.</li>
+</ul>
+<h2>1. Connect and check the Pi</h2>
+<p>Replace <code>pi</code> and the address with your own. Everything after this uses them.</p>
+<p class="code-place">On your computer</p>
+<pre class="mac-terminal"><code>PI=pi@192.168.1.50
+ssh "$PI"
+</code></pre>
+<p>Install the few tools used below and check Docker works.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>sudo apt update
+sudo apt install -y curl openssl git unzip
+docker compose version
+</code></pre>
+<h2>2. Create the folders</h2>
+<p>Choose where the music lives. If your drive is mounted somewhere else, change the first line. With the encrypted drives from my other guide, use <code>/srv/secure/music</code>.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>MUSIC_DIR=/srv/music
+
+sudo mkdir -p "$MUSIC_DIR"/library "$MUSIC_DIR"/downloads/{complete,incomplete}
+sudo chown -R "$(id -u):$(id -g)" "$MUSIC_DIR"
+mkdir -p ~/music-server/config/{jellyfin,jellyfin-cache,lidarr,slskd,soularr}
+df -h "$MUSIC_DIR"
+</code></pre>
+<blockquote>
+<p>Check the last line shows your drive and not the SD card. If the drive isn’t mounted, the music fills up the SD card instead.</p>
+</blockquote>
+<h2>3. Save your settings</h2>
+<p>This writes one private settings file. The passwords and keys are random, so there is nothing to think up. Run it in the same window as step 2.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+umask 077
+cat &gt; .env &lt;&lt;EOF
+PUID=$(id -u)
+PGID=$(id -g)
+TZ=$(timedatectl show -p Timezone --value 2&gt;/dev/null || echo UTC)
+MUSIC_DIR=$MUSIC_DIR
+SLSKD_USERNAME=admin
+SLSKD_PASSWORD=$(openssl rand -hex 16)
+SLSKD_API_KEY=$(openssl rand -hex 32)
+SLSKD_SLSK_USERNAME=
+SLSKD_SLSK_PASSWORD=
+EOF
+umask 022
+grep MUSIC_DIR .env
+</code></pre>
+<h2>4. Add the Compose file</h2>
+<p>This one file describes all four services. Paste it as it is.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cat &gt; ~/music-server/compose.yaml &lt;&lt;'EOF'
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:10.11
+    container_name: jellyfin
+    user: "${PUID}:${PGID}"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ./config/jellyfin:/config
+      - ./config/jellyfin-cache:/cache
+      - ${MUSIC_DIR}/library:/data/library:ro
+    ports:
+      - "127.0.0.1:8096:8096"
+    restart: unless-stopped
+
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: lidarr
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+    volumes:
+      - ./config/lidarr:/config
+      - ${MUSIC_DIR}:/data
+    ports:
+      - "127.0.0.1:8686:8686"
+    restart: unless-stopped
+
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    user: "${PUID}:${PGID}"
+    environment:
+      TZ: ${TZ}
+      SLSKD_NO_HTTPS: "true"
+      SLSKD_USERNAME: ${SLSKD_USERNAME}
+      SLSKD_PASSWORD: ${SLSKD_PASSWORD}
+      SLSKD_API_KEY: ${SLSKD_API_KEY}
+      SLSKD_SLSK_USERNAME: ${SLSKD_SLSK_USERNAME}
+      SLSKD_SLSK_PASSWORD: ${SLSKD_SLSK_PASSWORD}
+      SLSKD_DOWNLOADS_DIR: /data/downloads/complete
+      SLSKD_INCOMPLETE_DIR: /data/downloads/incomplete
+    volumes:
+      - ./config/slskd:/app
+      - ${MUSIC_DIR}/downloads:/data/downloads
+    ports:
+      - "127.0.0.1:5030:5030"
+    restart: unless-stopped
+
+  soularr:
+    image: mrusse08/soularr:latest
+    container_name: soularr
+    user: "${PUID}:${PGID}"
+    environment:
+      TZ: ${TZ}
+      SCRIPT_INTERVAL: 300
+    volumes:
+      - ./config/soularr:/data
+      - ${MUSIC_DIR}/downloads:/data/downloads
+    ports:
+      - "127.0.0.1:8265:8265"
+    restart: unless-stopped
+EOF
+cd ~/music-server &amp;&amp; docker compose config -q &amp;&amp; echo "Looks good"
+</code></pre>
+<p>The <code>127.0.0.1</code> in front of each port keeps these pages private to the Pi. You reach them through SSH until step 9 gives Jellyfin its own address.</p>
+<h2>5. Start Jellyfin</h2>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose up -d jellyfin
+sleep 20
+curl -fsS http://127.0.0.1:8096/health
+</code></pre>
+<p>It should answer <code>Healthy</code>. If not, wait a minute and run the last line again. Then open a tunnel to all the admin pages and leave that window open. If it’s a new window, set <code>PI</code> again first.</p>
+<p class="code-place">On your computer</p>
+<pre class="mac-terminal"><code>ssh -L 8096:127.0.0.1:8096 -L 8686:127.0.0.1:8686 \
+  -L 5030:127.0.0.1:5030 -L 8265:127.0.0.1:8265 "$PI"
+</code></pre>
+<p>Open <a href="http://127.0.0.1:8096">http://127.0.0.1:8096</a>, create your account, and add a library of type <strong>Music</strong> with this folder:</p>
+<pre class="mac-terminal"><code>/data/library
+</code></pre>
+<h3>Copy your music over</h3>
+<p>Embedded tags matter more to Jellyfin than file names, so tidy the files first. I built <a href="/projects/musicmeta">MusicMeta</a> for this, and you can try it in your browser. MusicBrainz Picard is good for whole folders. Sort the files like this:</p>
+<pre class="mac-terminal"><code>Artist/Album/01 - Track.mp3
+</code></pre>
+<p>Then copy them, changing <code>/srv/music</code> if you chose another folder.</p>
+<p class="code-place">On your computer</p>
+<pre class="mac-terminal"><code>rsync -avh --progress --exclude='.DS_Store' --exclude='._*' \
+  ~/Music/ "$PI":/srv/music/library/
+</code></pre>
+<p>In Jellyfin, go to <strong>Dashboard</strong>, then <strong>Libraries</strong>, and choose <strong>Scan All Libraries</strong>.</p>
+<h2>6. Start slskd and Lidarr</h2>
+<p>Soulseek has no sign-up page. Pick a username nobody else has and a new password, and the account is created the first time you connect. Fill in the two empty lines at the end of the file, with the password in single quotes, then save with <code>Ctrl+O</code>, <code>Enter</code> and <code>Ctrl+X</code>.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>nano ~/music-server/.env
+</code></pre>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose up -d slskd lidarr
+sleep 30
+curl -fsS http://127.0.0.1:8686/ping
+curl -fsS http://127.0.0.1:5030/health
+</code></pre>
+<p>Both should answer without an error. Now tell Lidarr where the library is.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+LIDARR_KEY=$(sed -n 's:.*&lt;ApiKey&gt;\(.*\)&lt;/ApiKey&gt;.*:\1:p' config/lidarr/config.xml)
+
+curl -fsS -X POST http://127.0.0.1:8686/api/v1/rootfolder \
+  -H "X-Api-Key: $LIDARR_KEY" -H "Content-Type: application/json" \
+  -d '{"name":"Music","path":"/data/library","defaultMetadataProfileId":1,"defaultQualityProfileId":1,"defaultMonitorOption":"all","defaultNewItemMonitorOption":"all","defaultTags":[]}' 
+</code></pre>
+<p>With the tunnel from step 5 open, visit <a href="http://127.0.0.1:8686">http://127.0.0.1:8686</a>. Lidarr asks you to set a username and password the first time. Under <strong>Settings</strong>, then <strong>Media Management</strong>, turn on <strong>Rename Tracks</strong> if you want tidy file names.</p>
+<p>slskd is at <a href="http://127.0.0.1:5030">http://127.0.0.1:5030</a>. This shows its sign-in:</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>grep -E '^SLSKD_(USERNAME|PASSWORD)=' ~/music-server/.env
+</code></pre>
+<h2>7. Connect them with Soularr</h2>
+<p>This fills in both keys for you and starts Soularr. It checks for missing albums every five minutes.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+LIDARR_KEY=$(sed -n 's:.*&lt;ApiKey&gt;\(.*\)&lt;/ApiKey&gt;.*:\1:p' config/lidarr/config.xml)
+SLSKD_KEY=$(sed -n 's/^SLSKD_API_KEY=//p' .env)
+
+cat &gt; config/soularr/config.ini &lt;&lt;EOF
+[Lidarr]
+api_key = $LIDARR_KEY
+host_url = http://lidarr:8686
+download_dir = /data/downloads/complete
+
+[Slskd]
+api_key = $SLSKD_KEY
+host_url = http://slskd:5030
+url_base = /
+download_dir = /data/downloads/complete
+delete_searches = False
+stalled_timeout = 3600
+
+[Release Settings]
+use_most_common_tracknum = True
+allow_multi_disc = True
+accepted_countries = Europe,Japan,United Kingdom,United States,[Worldwide],Australia,Canada
+accepted_formats = CD,Digital Media,Vinyl
+
+[Search Settings]
+search_timeout = 5000
+maximum_peer_queue = 50
+minimum_filename_match_ratio = 0.8
+allowed_filetypes = flac,mp3 320,mp3
+search_type = incrementing_page
+number_of_albums_to_grab = 10
+search_source = missing
+
+[Download Settings]
+download_filtering = True
+
+[Logging]
+level = INFO
+EOF
+chmod 600 config/soularr/config.ini
+
+docker compose up -d soularr
+sleep 10
+docker compose logs --tail=5 soularr
+</code></pre>
+<p>With nothing to look for yet, the log ends with “No releases wanted”. That means both keys work.</p>
+<h2>8. Try it with one album</h2>
+<ul>
+<li>In Lidarr, choose <strong>Add New</strong>, search for an artist and add one album.</li>
+<li>Wait up to five minutes, or restart Soularr with the command below.</li>
+<li>Watch the search and download in slskd.</li>
+<li>When it’s done, Lidarr moves the album into your library.</li>
+<li>Scan the library in Jellyfin and press play.</li>
+</ul>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose restart soularr
+docker compose logs -f soularr
+</code></pre>
+<p>Press <code>Ctrl+C</code> to stop watching the log.</p>
+<h2>9. Listen away from home</h2>
+<p>Create a DNS record for your address, such as <code>music.example.com</code>, that points to your home connection. In Cloudflare, set it to <strong>DNS only</strong>. In your router, forward TCP ports <code>80</code> and <code>443</code> to the Pi, and nothing else.</p>
+<p>Change the first line to your address, then paste the rest.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>MUSIC_DOMAIN=music.example.com
+
+sudo apt install -y caddy
+sudo tee -a /etc/caddy/Caddyfile &gt;/dev/null &lt;&lt;EOF
+
+$MUSIC_DOMAIN {
+	reverse_proxy 127.0.0.1:8096
+	header {
+		X-Content-Type-Options nosniff
+		Strict-Transport-Security "max-age=31536000"
+	}
+}
+EOF
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+curl -fsSI "https://$MUSIC_DOMAIN"
+</code></pre>
+<p>If you use a firewall on the Pi, allow SSH before you turn it on, or you’ll lock yourself out.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>sudo apt install -y ufw
+sudo ufw limit 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+</code></pre>
+<blockquote>
+<p><strong>Only want it at home?</strong> Skip this step. In <code>compose.yaml</code>, change Jellyfin’s port to <code>"8096:8096"</code>, run <code>docker compose up -d jellyfin</code>, and open port 8096 at the Pi’s address on your Wi-Fi.</p>
+</blockquote>
+<h2>10. Add your family</h2>
+<p>In Jellyfin, go to <strong>Dashboard</strong>, then <strong>Users</strong>, and make one account per person. Everyone keeps their own favourites, playlists and history. For each account:</p>
+<ul>
+<li>set a strong password</li>
+<li>give access to the Music library only</li>
+<li>leave administration and deletion turned off</li>
+</ul>
+<p>They can then install a Jellyfin app and sign in with your address from step 9.</p>
+<h2>Optional: play music you don’t own yet</h2>
+<p><a href="https://github.com/DrGitStone/JellyMusicDiscovery" target="_blank" rel="noopener">JellyMusicDiscovery</a> is a Jellyfin plugin that adds search results, charts and internet radio from outside your library. It needs Jellyfin 10.11.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+git clone https://github.com/DrGitStone/JellyMusicDiscovery.git
+mkdir -p config/jellyfin/plugins/MusicDiscovery_0.1.0.0
+unzip -o JellyMusicDiscovery/plugin/JellyMusicDiscovery.zip \
+  -d config/jellyfin/plugins/MusicDiscovery_0.1.0.0
+docker compose restart jellyfin
+</code></pre>
+<p>Radio works straight away. To play search results too, add its helper, which streams them from YouTube. YouTube’s terms don’t allow playing its content this way, and it stops working whenever YouTube changes something, so treat it as an extra.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+cat &gt; compose.override.yaml &lt;&lt;'EOF'
+services:
+  ytmusic-stream-server:
+    build: ./JellyMusicDiscovery/ytmusic-stream-server
+    container_name: ytmusic-stream-server
+    restart: unless-stopped
+EOF
+docker compose up -d --build ytmusic-stream-server
+</code></pre>
+<p>In Jellyfin, open <strong>Dashboard</strong>, <strong>Plugins</strong>, <strong>Music Discovery</strong> and enter:</p>
+<pre class="mac-terminal"><code>YT Music Stream Server URL   http://ytmusic-stream-server:8077
+Music library root           /data/library
+</code></pre>
+<h2>Looking after it</h2>
+<p>See what is running and how much space is left:</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose ps
+df -h
+</code></pre>
+<p>Back up <code>~/music-server</code> and your music folder to another device. Then update everything with:</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose pull --ignore-buildable
+docker compose up -d
+</code></pre>
+<blockquote>
+<p>Never run <code>docker compose down -v</code> on a server you care about. It can delete stored data.</p>
+</blockquote>
+<h2>If something goes wrong</h2>
+<h3>An album never downloads</h3>
+<p>Check that the album is monitored in Lidarr and that slskd says it’s connected to Soulseek. Then read the logs:</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>cd ~/music-server
+docker compose logs --since=20m lidarr slskd soularr
+</code></pre>
+<h3>Songs show up with the wrong name</h3>
+<p>Fix the tags with MusicBrainz Picard or <a href="/projects/musicmeta">MusicMeta</a>, copy the file over again and rescan.</p>
+<h3>The web address doesn’t work</h3>
+<p>Check that the DNS record points to your home connection and that ports 80 and 443 reach the Pi.</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>sudo journalctl -u caddy --since "30 minutes ago"
+</code></pre>
+<h3>Playback stutters</h3>
+<p>Large downloads and library scans can keep a Pi busy. Check with:</p>
+<p class="code-place">On the Pi</p>
+<pre class="mac-terminal"><code>docker stats --no-stream
+</code></pre>
+      </article>
+
+      <br>
+      <p>Also read: <a href="/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide">Self-hosted Raspberry Pi cloud with Nextcloud and Ente Photos</a> and <a href="/projects/musicmeta">MusicMeta, the tool I built to clean up my music</a></p>
+    </main>
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      document.documentElement.style.visibility = "";
+    });
+  </script>
+  <script src="/scripts/theme-toggle.js" defer></script>
+  <script src="/scripts/mobile-nav.js" defer></script>
+  <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/article-reader.js" defer></script>
+  <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/educational/jellyfin-music-server" defer></script>
+</body>
+
+</html>

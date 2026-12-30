@@ -1,0 +1,69 @@
+/* Copy icon and "where to run this" label for code blocks in guides */
+.code-block {
+  position: relative;
+  margin: 2rem 0;
+}
+
+.code-block .mac-terminal {
+  margin: 0;
+}
+
+.code-place {
+  margin-bottom: 0;
+  font-size: var(--font-size-meta);
+  font-weight: 600;
+}
+
+.code-place + .code-block,
+.code-place + .mac-terminal {
+  margin-top: 0.5rem;
+}
+
+.copy-code {
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b8b8b8;
+  cursor: pointer;
+}
+
+.copy-code svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A bigger area to tap than the icon */
+.copy-code::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.copy-code:hover {
+  color: #ffffff;
+}
+
+.copy-code:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+.code-block .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

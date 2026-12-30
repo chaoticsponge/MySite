@@ -320,6 +320,23 @@ def ensure_command_palette_script(html):
     return html.replace("</body>", f"{script}\n</body>", 1)
 
 
+def ensure_copy_code(html):
+    """Give every page with code blocks the shared copy icon."""
+    if '<pre class="mac-terminal"' not in html:
+        return html
+    if '/assets/copycode.css' not in html:
+        html = re.sub(
+            r'(<link rel="stylesheet" href="/assets/articlestyle\.css[^>]*>)',
+            r'\1\n  <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />',
+            html,
+            count=1,
+        )
+    if '/scripts/copy-code.js' not in html:
+        script = '  <script src="/scripts/copy-code.js?v=20261230" defer></script>'
+        html = html.replace("</body>", f"{script}\n</body>", 1)
+    return html
+
+
 def extract_article_dates(path):
     """Read schema dates from an article file, with filesystem fallback for publish date."""
     html = path.read_text(encoding="utf-8")
@@ -340,6 +357,7 @@ def update_article_page(path):
     html = ensure_article_reader_script(html)
     html = ensure_mobile_nav_script(html)
     html = ensure_command_palette_script(html)
+    html = ensure_copy_code(html)
 
     breadcrumb_html = build_breadcrumb_html(path)
 

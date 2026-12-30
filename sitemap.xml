@@ -70,6 +70,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://emmr.me/educational/jellyfin-music-server</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://emmr.me/educational/quantum-computing</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>

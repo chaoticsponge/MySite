@@ -114,3 +114,119 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Live map of page views per country. */
+.visitors {
+  --dot: #d6d6d6;
+  --dot-1: #929292;
+  --dot-2: #6a6a6a;
+  --dot-3: #404040;
+  --dot-4: #0a0a0a;
+  margin-top: 4rem;
+}
+
+:root[data-theme="dark"] .visitors {
+  --dot: #2c2d33;
+  --dot-1: #6d7078;
+  --dot-2: #979aa2;
+  --dot-3: #c4c6cc;
+  --dot-4: #ffffff;
+}
+
+.visitors > p {
+  max-width: var(--max-content-width);
+}
+
+.visit-map {
+  position: relative;
+  margin: 1.5rem 0 1rem;
+}
+
+.visit-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.visit-map path {
+  fill: none;
+  stroke: var(--dot);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.visit-map .level-1 { stroke: var(--dot-1); stroke-width: 4.6; }
+.visit-map .level-2 { stroke: var(--dot-2); stroke-width: 5.6; }
+.visit-map .level-3 { stroke: var(--dot-3); stroke-width: 6.8; }
+.visit-map .level-4 { stroke: var(--dot-4); stroke-width: 8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .visit-map .is-new { animation: visit-new 0.7s ease-out 3; }
+}
+
+@keyframes visit-new {
+  50% { stroke-width: 14; }
+}
+
+.visit-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-small);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.visit-key,
+.visit-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.visit-key {
+  gap: 0.6rem;
+  font-size: var(--font-size-small);
+  color: var(--color-meta);
+}
+
+.visit-key i {
+  border-radius: 50%;
+}
+
+.visit-key i:nth-of-type(1) { width: 5px; height: 5px; background: var(--dot-1); }
+.visit-key i:nth-of-type(2) { width: 7px; height: 7px; background: var(--dot-2); }
+.visit-key i:nth-of-type(3) { width: 9px; height: 9px; background: var(--dot-3); }
+.visit-key i:nth-of-type(4) { width: 11px; height: 11px; background: var(--dot-4); }
+
+.visit-top span {
+  color: var(--color-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.visitors summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.visitors table {
+  margin-top: 0.8rem;
+  border-collapse: collapse;
+}
+
+.visitors th,
+.visitors td {
+  padding: 0.35rem 2rem 0.35rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}

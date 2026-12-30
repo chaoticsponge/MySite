@@ -111,10 +111,10 @@
   <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
-  <link rel="preload" href="/assets/projects.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/projects.css?v=20261230b" as="style">
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/projects.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/projects.css?v=20261230b" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -341,6 +341,21 @@
         </div>
       </article>
     </section>
+
+    <section class="visitors" id="visitors" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/countries" hidden>
+      <h2>Where this site is read</h2>
+      <p>This map is live. My <a href="/projects/analytics-worker">analytics Worker</a> adds one to a country’s total for each page view. The totals don’t hold IP addresses or anything else about who visited. <span class="visit-since"></span></p>
+      <div class="visit-map"><div class="visit-tip" role="status" hidden></div></div>
+      <p class="visit-key">Fewer views <i></i><i></i><i></i><i></i> More views</p>
+      <ol class="visit-top" aria-label="Countries with the most views"></ol>
+      <details>
+        <summary>All countries</summary>
+        <table>
+          <thead><tr><th scope="col">Country</th><th scope="col">Page views</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+    </section>
   </main>
 
   <script src="/scripts/theme-toggle.js" defer></script>
@@ -352,6 +367,7 @@
       document.documentElement.style.visibility = '';
     });
   </script>
+  <script src="/scripts/visitor-map.js?v=20261230" defer></script>
 </body>
 
 </html>

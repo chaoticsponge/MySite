@@ -7,6 +7,16 @@
     <language>en</language>
     <atom:link href="https://emmr.me/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>How to Set Up a Jellyfin Music Server on a Raspberry Pi</title>
+      <link>https://emmr.me/educational/jellyfin-music-server</link>
+      <guid>https://emmr.me/educational/jellyfin-music-server</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Emmanuel Rodriguez</dc:creator>
+      <category>educational</category>
+      <category>tech</category>
+      <description>Stream your own music from a Raspberry Pi with Jellyfin, and let Lidarr, slskd and Soularr fill in missing albums. Every command is ready to copy.</description>
+    </item>
+    <item>
       <title>Self-Hosted Raspberry Pi Cloud: Nextcloud + Ente Photos Setup Guide</title>
       <link>https://emmr.me/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide</link>
       <guid>https://emmr.me/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide</guid>
