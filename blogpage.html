@@ -45,7 +45,7 @@
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/style.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/blogpage.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/blogpage.css?v=20261230b" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -120,12 +120,14 @@
   </button>
   <!-- Main Content -->
   <div class="article-container">
-    <h1>Blogs</h1>
+    <header class="blog-head">
+      <h1>Blogs</h1>
+      <a class="blog-feed" href="/feed.xml" title="Follow with RSS"><img src="/assets/icons/rss.svg" alt="Follow with RSS" width="20" height="20" /></a>
+      <input id="blog-search" class="blog-search" type="search" placeholder="Search articles…" aria-label="Search articles" autocomplete="off">
+    </header>
 
     <section class="posts-section">
       <div class="blog-filters" aria-label="Filter blog posts">
-
-        <input id="blog-search" class="blog-search" type="search" placeholder="Search articles…" autocomplete="off">
         <div class="topic-chips" aria-label="Filter by topic">
           <button class="topic-chip is-active" type="button" data-topic="all" aria-pressed="true">All</button>
           <button class="topic-chip" type="button" data-topic="cybersecurity"
@@ -136,7 +138,6 @@
           <button class="topic-chip" type="button" data-topic="travel" aria-pressed="false">Travel</button>
         </div>
         <p class="blog-filter-status" aria-live="polite"></p>
-        <p class="post-meta"><a href="/feed.xml">Follow with RSS</a></p>
       </div>
       <ul class="posts-list">
 <li data-topics="educational tech" data-picture="/assets/blog/jellyfin-music-server.svg">
@@ -322,7 +323,7 @@
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
   <script src="/scripts/blog-filter.js" defer></script>
-  <script src="/scripts/blog-pictures.js?v=20261230" defer></script>
+  <script src="/scripts/blog-pictures.js?v=20261230b" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blogpage" defer></script>
 
 </body>

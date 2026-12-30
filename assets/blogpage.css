@@ -3,7 +3,7 @@
 
 .blog-page {
   --content-width: none;
-  --picture-width: clamp(240px, 36vw, 800px); /* the script reads this too */
+  --picture-width: clamp(240px, 36vw, 800px); /* the script then fits it to whole squares */
   background-attachment: scroll; /* the grid moves with the rows */
 }
 
@@ -16,9 +16,84 @@
   padding-bottom: 3rem;
 }
 
+/* Title, feed icon and search share a row; search lines up with the pictures */
+.blog-head {
+  display: flex;
+  align-items: center;
+  margin: 2rem 0 0.5rem;
+}
+
+.blog-head h1 {
+  margin: 0;
+}
+
+.blog-feed {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0.4rem 0 0 0.4rem;
+  border-radius: var(--radius);
+}
+
+.blog-page .blog-feed img {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 0;
+  filter: var(--icon-filter);
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.blog-page .blog-feed:hover img,
+.blog-page .blog-feed:focus-visible img {
+  opacity: 1;
+}
+
+.blog-page .blog-search {
+  width: calc(var(--picture-width) - var(--side-padding));
+  min-height: 44px;
+  margin: 0.4rem var(--side-padding) 0 auto;
+}
+
+.blog-page .posts-section {
+  margin-top: 0;
+}
+
+/* Topics are plain words; only the chosen one is filled */
 .blog-page .blog-filters {
-  max-width: 636px;
-  padding-right: var(--side-padding);
+  margin-bottom: 1.5rem;
+}
+
+.blog-page .topic-chips {
+  gap: 0.25rem;
+  margin: 0 0 0 -4px;
+  padding: 4px;
+  scrollbar-width: none;
+}
+
+.blog-page .topic-chip {
+  border-color: transparent;
+  background: none;
+}
+
+.blog-page .topic-chip:hover,
+.blog-page .topic-chip:focus-visible {
+  background: var(--color-hover-bg);
+}
+
+.blog-page .topic-chip.is-active {
+  background: var(--color-text);
+}
+
+/* The count is still announced to screen readers */
+.blog-page .blog-filter-status:not(.is-empty) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .blog-page .posts-list {
@@ -69,6 +144,16 @@
   .blog-page {
     --picture-width: 100vw;
     background-position: calc(50vw - 20px) 0; /* centre a column of squares */
+  }
+
+  .blog-head {
+    flex-wrap: wrap;
+  }
+
+  .blog-page .blog-search {
+    width: 100%;
+    margin: 0.9rem var(--side-padding) 0.4rem 0;
+    font-size: 16px; /* smaller makes iPhones zoom in */
   }
 
   .blog-page .post-link {

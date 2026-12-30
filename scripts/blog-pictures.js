@@ -158,6 +158,7 @@
       if (cols % 2 === 0) cols -= 1;
       left = page / 2 - (cols * CELL) / 2;
     }
+    document.body.style.setProperty("--picture-width", centred ? "100vw" : `${page - left}px`);
     const start = list.getBoundingClientRect().left;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
     pictures.forEach(function (picture) {
