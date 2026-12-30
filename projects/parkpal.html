@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
+  <title>ParkPal | Emmanuel Rodriguez</title>
+  <script>
+    (function () {
+      var key = "theme";
+      var stored = "";
+      try {
+        stored = localStorage.getItem(key);
+      } catch (e) { }
+      var prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/casestudy.css?v=20261230" />
+
+  <meta name="description" content="How ParkPal works: a parking booking app submitted for Solana Colosseum, where drivers book by the hour and pay from a crypto wallet." />
+  <meta name="author" content="Emmanuel Rodriguez" />
+  <link rel="canonical" href="https://emmr.me/projects/parkpal" />
+  <link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez's blog" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ParkPal" />
+  <meta property="og:description" content="How ParkPal works: a parking booking app submitted for Solana Colosseum, where drivers book by the hour and pay from a crypto wallet." />
+  <meta property="og:url" content="https://emmr.me/projects/parkpal" />
+  <meta property="og:site_name" content="emmr.me" />
+  <meta property="og:image" content="https://emmr.me/assets/og/parkpal.jpg" />
+  <meta property="og:image:alt" content="ParkPal, with a car park seen from above." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ParkPal" />
+  <meta name="twitter:description" content="How ParkPal works: a parking booking app submitted for Solana Colosseum, where drivers book by the hour and pay from a crypto wallet." />
+  <meta name="twitter:image" content="https://emmr.me/assets/og/parkpal.jpg" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ParkPal",
+  "description": "How ParkPal works: a parking booking app submitted for Solana Colosseum, where drivers book by the hour and pay from a crypto wallet.",
+  "url": "https://emmr.me/projects/parkpal",
+  "image": "https://emmr.me/assets/og/parkpal.jpg",
+  "datePublished": "2026-12-30",
+  "mainEntityOfPage": "https://emmr.me/projects/parkpal",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuel Rodriguez"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "emmr.me"
+  }
+}
+</script>
+
+  <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="/favicon/favicon-196x196.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="home-page">
+  <nav class="sidebar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/aboutme">About Me</a></li>
+      <li><a href="/blogpage">Blog</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/photos">Photos</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="/" title="Home">
+        <img src="/assets/icons/home-rounded.svg" alt="Home icon" width="24" height="24" />
+      </a>
+      <a href="/aboutme">
+        <img src="/assets/icons/account-box.svg" alt="About Me icon" width="24" height="24" />
+        <span>About Me</span>
+      </a>
+      <a href="/blogpage" title="Blog">
+        <img src="/assets/icons/edit-square-rounded.svg" alt="Blog icon" width="24" height="24" />
+      </a>
+      <a href="/projects" title="Projects">
+        <img src="/assets/icons/github-box.svg" alt="Projects icon" width="24" height="24" />
+        <span>Projects</span>
+      </a>
+      <a href="/photos" title="Photos">
+        <img src="/assets/icons/android-camera.svg" alt="Photos icon" width="24" height="24" />
+      </a>
+      <a href="https://t.me/spongier" target="_blank" title="Telegram">
+        <img src="/assets/icons/telegram.svg" alt="Telegram icon" width="24" height="24" />
+        <span>Telegram</span>
+      </a>
+      <a href="https://linkedin.com/in/emmrod19" target="_blank" title="LinkedIn">
+        <img src="/assets/icons/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
+    <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
+  </button>
+
+  <div class="page-wrapper">
+    <main class="article-container case-study">
+      <article>
+        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span>ParkPal</span>
+        </nav>
+
+        <h1>ParkPal</h1>
+        <p class="case-lead">Book a parking space by the hour and pay for it from a crypto wallet. A working prototype, submitted for Solana Colosseum.</p>
+        <ul class="case-facts">
+          <li>April 2026</li>
+          <li>Next.js, Express, Solana</li>
+          <li><a href="https://www.youtube.com/watch?v=e_NDfZvptY8" target="_blank" rel="noopener">Demo video</a></li>
+          <li><a href="https://github.com/chaoticsponge/ParkPal" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+
+        <figure class="demo">
+          <div class="demo-stage"><div class="bays" id="bays" role="group" aria-label="Hours of the day, 0 to 23"></div></div>
+          <div class="demo-controls">
+            <p class="receipt" id="receipt" role="status"></p>
+            <button type="button" id="pay">Confirm payment</button>
+          </div>
+          <figcaption>Try it: each column is one hour of the day and has room for two cars. You choose the hours, and the app gives you a bay automatically. The other cars are made up, and there is no wallet here.</figcaption>
+        </figure>
+
+        <h2>Why parking</h2>
+        <p>The pitch was that drivers lose time and money hunting for a space, so ParkPal lets them book one before they leave. I chose Solana because its transaction fees are low next to what card companies charge.</p>
+
+        <h2>Your wallet is your account</h2>
+        <p>There is no sign-up form. You connect a Solana wallet, and its address becomes your account. Add a number plate, pick a day and choose your hours, and the app gives you a bay. Your car and your upcoming bookings sit on either side of the calendar.</p>
+
+        <h2>Paying and booking are two separate steps</h2>
+        <p>Each hour costs 0.015 SOL. The app asks your wallet to send the payment, waits for the network to confirm it, and only then saves the booking.</p>
+        <p>That wait can fail even when the payment went through. So if the confirmation doesn’t arrive, the app looks the payment up on the network before it tells you something went wrong.</p>
+
+        <h2>Where the prototype stops</h2>
+        <p>ParkPal runs on Solana’s test network, so no real money moves. Three things would have to change before real drivers used it:</p>
+        <ul>
+          <li>The server saves a booking when the page says it was paid. It should check the payment itself.</li>
+          <li>The two-car limit is only applied on the page, so two people booking at once could both get the last space.</li>
+          <li>The bay code is worked out from the booking’s ID. It isn’t matched to a real, empty bay.</li>
+        </ul>
+        <p>The pitch also promised rewards for considerate parking and collectable car NFTs. Neither is in the prototype.</p>
+
+        <h2>Why I didn’t take it further</h2>
+        <p>The submission went really well. Many of my lecturers, and the people I knew at Superteam Malaysia, wanted to take ParkPal into the real world, starting with Sunway University.</p>
+        <p>I couldn’t see it working. Crypto isn’t legal tender in Malaysia, and ParkPal depends on people spending it.</p>
+
+        <h2>What I learned</h2>
+        <p>ParkPal taught me how to write code for a blockchain and set up a project on one.</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      document.documentElement.style.visibility = '';
+    });
+  </script>
+  <script src="/scripts/theme-toggle.js" defer></script>
+  <script src="/scripts/mobile-nav.js" defer></script>
+  <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/article-reader.js" defer></script>
+  <script src="/scripts/case-parkpal.js?v=20261230" defer></script>
+  <script data-analytics-src="/scripts/analytics.js">
+    (function () {
+      var analyticsSrc = document.currentScript && document.currentScript.dataset.analyticsSrc;
+      if (!analyticsSrc) return;
+      window.addEventListener("load", function () {
+        var script = document.createElement("script");
+        script.src = analyticsSrc;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      });
+    })();
+  </script>
+</body>
+
+</html>

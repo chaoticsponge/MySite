@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
+  <title>AI Minecraft Bot | Emmanuel Rodriguez</title>
+  <script>
+    (function () {
+      var key = "theme";
+      var stored = "";
+      try {
+        stored = localStorage.getItem(key);
+      } catch (e) { }
+      var prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/casestudy.css?v=20261230" />
+
+  <meta name="description" content="How the AI Minecraft Bot works: a language model picks the next goal, and ordinary code does the mining, crafting and building." />
+  <meta name="author" content="Emmanuel Rodriguez" />
+  <link rel="canonical" href="https://emmr.me/projects/ai-minecraft-bot" />
+  <link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez's blog" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Minecraft Bot" />
+  <meta property="og:description" content="How the AI Minecraft Bot works: a language model picks the next goal, and ordinary code does the mining, crafting and building." />
+  <meta property="og:url" content="https://emmr.me/projects/ai-minecraft-bot" />
+  <meta property="og:site_name" content="emmr.me" />
+  <meta property="og:image" content="https://emmr.me/assets/og/ai-minecraft-bot.jpg" />
+  <meta property="og:image:alt" content="AI Minecraft Bot, with a blocky medieval house." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Minecraft Bot" />
+  <meta name="twitter:description" content="How the AI Minecraft Bot works: a language model picks the next goal, and ordinary code does the mining, crafting and building." />
+  <meta name="twitter:image" content="https://emmr.me/assets/og/ai-minecraft-bot.jpg" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI Minecraft Bot",
+  "description": "How the AI Minecraft Bot works: a language model picks the next goal, and ordinary code does the mining, crafting and building.",
+  "url": "https://emmr.me/projects/ai-minecraft-bot",
+  "image": "https://emmr.me/assets/og/ai-minecraft-bot.jpg",
+  "datePublished": "2026-12-30",
+  "mainEntityOfPage": "https://emmr.me/projects/ai-minecraft-bot",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuel Rodriguez"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "emmr.me"
+  }
+}
+</script>
+
+  <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="/favicon/favicon-196x196.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="home-page">
+  <nav class="sidebar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/aboutme">About Me</a></li>
+      <li><a href="/blogpage">Blog</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/photos">Photos</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="/" title="Home">
+        <img src="/assets/icons/home-rounded.svg" alt="Home icon" width="24" height="24" />
+      </a>
+      <a href="/aboutme">
+        <img src="/assets/icons/account-box.svg" alt="About Me icon" width="24" height="24" />
+        <span>About Me</span>
+      </a>
+      <a href="/blogpage" title="Blog">
+        <img src="/assets/icons/edit-square-rounded.svg" alt="Blog icon" width="24" height="24" />
+      </a>
+      <a href="/projects" title="Projects">
+        <img src="/assets/icons/github-box.svg" alt="Projects icon" width="24" height="24" />
+        <span>Projects</span>
+      </a>
+      <a href="/photos" title="Photos">
+        <img src="/assets/icons/android-camera.svg" alt="Photos icon" width="24" height="24" />
+      </a>
+      <a href="https://t.me/spongier" target="_blank" title="Telegram">
+        <img src="/assets/icons/telegram.svg" alt="Telegram icon" width="24" height="24" />
+        <span>Telegram</span>
+      </a>
+      <a href="https://linkedin.com/in/emmrod19" target="_blank" title="LinkedIn">
+        <img src="/assets/icons/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
+    <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
+  </button>
+
+  <div class="page-wrapper">
+    <main class="article-container case-study">
+      <article>
+        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span>AI Minecraft Bot</span>
+        </nav>
+
+        <h1>AI Minecraft Bot</h1>
+        <p class="case-lead">A Minecraft helper you talk to in chat. A language model picks what to do next, and ordinary code does the mining, crafting and building.</p>
+        <ul class="case-facts">
+          <li>September 2026</li>
+          <li>JavaScript, Mineflayer, any OpenAI-compatible model</li>
+          <li><a href="https://github.com/chaoticsponge/ai-minecraft-bot" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+
+        <figure class="demo">
+          <div class="demo-stage house-stage"><canvas id="house" data-src="/assets/projects/medieval-house.json" role="img" aria-label="A timber-framed medieval house drawn from its blueprint, block by block"></canvas></div>
+          <div class="demo-controls">
+            <button type="button" id="house-play">Build it</button>
+            <button type="button" id="house-turn">Turn</button>
+            <input type="range" id="house-step" min="0" max="2581" value="2581" aria-label="Blocks placed" />
+            <span class="house-count" id="house-count"></span>
+          </div>
+          <figcaption>One of the designs I downloaded for the bot, drawn from the same file it reads. The bot starts a new building at the ground and works up.</figcaption>
+        </figure>
+
+        <h2>The model never holds the controls</h2>
+        <p>Asking a language model for every step would be slow, so it only makes the plan. It gets a summary of what the bot can see and carry, and answers with up to eight steps from a list of 32 allowed actions. Each plan is checked against a strict format before the bot moves. The model can’t run code or send server commands.</p>
+        <p>Often the model isn’t asked at all. The bot first tries to match a message to commands it already understands, and every example task in the README is handled that way. This one goes straight to a mining plan:</p>
+        <pre class="mac-terminal"><code><span class="prompt">/w MineflayerBot</span> <span class="cmd">create a strip mine here and get 12 diamonds</span>
+
+mine_resource
+  resource      diamond
+  quantity      12
+  direction     south
+  branchSpacing 3
+  branchDepth   16</code></pre>
+
+        <h2>Even the best models couldn’t build a house</h2>
+        <p>What surprised me most was how hard it was to get a bot to build anything. I tried the best AI models I could reach through an API, and none of them could do it.</p>
+        <p>So I stopped asking the model to design. I downloaded a few finished designs, turned them into templates and gave the bot the materials. Now it follows a finished plan instead of making one up.</p>
+
+        <h2>It left its scaffolding everywhere</h2>
+        <p>The biggest hiccup came after the building. The bot wouldn’t clean up its scaffolding, so at first I had to take it down myself.</p>
+        <p>To place a high block, the bot needs somewhere to stand, so it puts up temporary supports of dirt or cobblestone. Now it saves a list of every support it places and takes them down from the top when the building is done. Blocks that belong to the design are protected.</p>
+        <p>Then it compares the world with the blueprint, block by block. If something is missing it makes up to two repair passes, and it stops early when a pass doesn’t get it any closer.</p>
+
+        <h2>Something always interrupts</h2>
+        <p>Lava, drowning, falls and hostile mobs are handled by code straight away, before the model is asked for a new plan. Progress is saved along the way, so a long job can carry on after a disconnect. If a step fails and nothing has changed since, the bot refuses to try the same thing again.</p>
+
+        <h2>Where it stops</h2>
+        <p>Large buildings are still experimental, and I can’t promise one will finish without help. Imported designs also lose some details, such as the text on signs and what’s inside chests.</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      document.documentElement.style.visibility = '';
+    });
+  </script>
+  <script src="/scripts/theme-toggle.js" defer></script>
+  <script src="/scripts/mobile-nav.js" defer></script>
+  <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/article-reader.js" defer></script>
+  <script src="/scripts/case-minecraft.js?v=20261230" defer></script>
+  <script data-analytics-src="/scripts/analytics.js">
+    (function () {
+      var analyticsSrc = document.currentScript && document.currentScript.dataset.analyticsSrc;
+      if (!analyticsSrc) return;
+      window.addEventListener("load", function () {
+        var script = document.createElement("script");
+        script.src = analyticsSrc;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      });
+    })();
+  </script>
+</body>
+
+</html>

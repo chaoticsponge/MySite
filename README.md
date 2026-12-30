@@ -29,6 +29,12 @@ flyctl deploy --remote-only
 - To add a photo, follow the steps at the top of the script. Photos live in `assets/home/`.
 - When you change either file, bump its `?v=` date in `index.html`.
 
+## Project case studies
+
+- Pages live in `projects/` and use `assets/articlestyle.css` plus `assets/casestudy.css`. Each one has its own demo script, `scripts/case-*.js`.
+- To add one, copy an existing page, then point its card on `projects.html` at the new page and add "Case study" to the card.
+- When you change a demo script or `casestudy.css`, bump its `?v=` date in the pages that use it.
+
 # Adding Photos Pipeline:
 
 1. gen alt text
