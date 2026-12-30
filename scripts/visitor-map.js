@@ -1,4 +1,4 @@
-// Dotted world map of page views per country. Totals come from the analytics Worker.
+// Dotted world map of page views per country, with a circle for each city. Totals come from the analytics Worker.
 // Dot positions were made from Natural Earth's public domain country shapes:
 // two base-36 digits for the column, then two for the row.
 (function () {
@@ -249,7 +249,14 @@
   const table = root.querySelector("tbody");
   const names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
   const paths = {}, points = [];
-  let totals = null, few = new Set();
+  let totals = null, few = new Set(), cities = [], circles = [];
+
+  // The same projection as the dots (Natural Earth), so that cities land in the right place.
+  function place(lat, lon) {
+    const f = lat * Math.PI / 180, a = f * f, b = a * a;
+    return [500 + 182.7896 * lon * Math.PI / 180 * (0.8707 - 0.131979 * a + b * (-0.013791 + b * (0.003971 * a - 0.001529 * b))),
+      239.7251 - 182.7896 * f * (1.007226 + a * (0.015085 + b * (-0.044475 + 0.028874 * a - 0.005916 * b)))];
+  }
 
   function name(code) {
     if (code === "T1") return "Tor network";
@@ -259,7 +266,7 @@
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "World map. Bigger, stronger dots mean more page views. The same numbers are in the table below.");
+  svg.setAttribute("aria-label", "World map. Darker countries and bigger circles mean more page views. The same numbers are in the table below.");
   Object.keys(DOTS).forEach(function (code) {
     let d = "";
     for (let i = 0; i < DOTS[code].length; i += 4) {
@@ -276,6 +283,23 @@
   });
   stage.prepend(svg);
 
+  const layer = document.createElementNS(SVG, "g");
+  svg.append(layer);
+
+  // Circles keep their size on screen, so they stay readable on a phone. Their area follows the views.
+  function drawCities() {
+    const width = svg.getBoundingClientRect().width;
+    if (!width) return;
+    const scale = WIDTH / width, most = cities.length ? cities[0].views : 1, largest = 7 + width / 110;
+    circles.forEach(function (c) { c.node.setAttribute("r", (2.5 + (largest - 2.5) * Math.sqrt(c.city.views / most)) * scale); });
+  }
+
+  // Two cities can share a name, so the region is added when a country has both.
+  function cityName(city) {
+    const twin = cities.some(function (c) { return c !== city && c.city === city.city && c.country === city.country; });
+    return city.city + (twin && city.region ? ", " + city.region : "");
+  }
+
   function label(code) {
     if (totals[code]) return totals[code].toLocaleString("en") + " views";
     return few.has(code) ? "Fewer than 5 views" : "No views yet";
@@ -287,6 +311,8 @@
     few = new Set(data.few);
     const ranked = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
     if (!ranked.length && !few.size) return;
+    const old = new Map(cities.map(function (c) { return [c.country + c.region + c.city, c.views]; }));
+    cities = data.cities || [];
     // Views vary a lot between countries, so the steps are even on a log scale.
     const top = Math.log(Math.max(ranked.length ? totals[ranked[0]] : 0, 10) / 5);
     Object.keys(paths).forEach(function (code) {
@@ -294,49 +320,87 @@
       paths[code].setAttribute("class", "level-" + level);
       if (before && (totals[code] || 0) > (before[code] || 0)) {
         paths[code].classList.add("is-new");
-        svg.append(paths[code]);
+        svg.insertBefore(paths[code], layer);
       }
     });
-    list.replaceChildren(...ranked.slice(0, 5).map(function (code) {
+    circles = cities.filter(function (c) { return c.lat !== null && c.lon !== null; }).map(function (city) {
+      const node = document.createElementNS(SVG, "circle"), at = place(city.lat, city.lon);
+      node.setAttribute("cx", at[0].toFixed(1));
+      node.setAttribute("cy", at[1].toFixed(1));
+      if (before && city.views > (old.get(city.country + city.region + city.city) || 0)) node.setAttribute("class", "is-new");
+      return { city: city, node: node, x: at[0], y: at[1] };
+    });
+    layer.replaceChildren(...circles.map(function (c) { return c.node; }));
+    root.classList.toggle("has-cities", circles.length > 0);
+
+    const top5 = cities.length
+      ? cities.slice(0, 5).map(function (c) { return [cityName(c) + (c.city === name(c.country) ? "" : ", " + name(c.country)), c.views]; })
+      : ranked.slice(0, 5).map(function (code) { return [name(code), totals[code]]; });
+    list.replaceChildren(...top5.map(function (row) {
       const item = document.createElement("li"), count = document.createElement("span");
-      item.textContent = name(code) + " ";
-      count.textContent = totals[code].toLocaleString("en");
+      item.textContent = row[0] + " ";
+      count.textContent = row[1].toLocaleString("en");
       item.append(count);
       return item;
     }));
-    table.replaceChildren(...ranked.concat(data.few).map(function (code) {
-      const line = document.createElement("tr"), country = document.createElement("th"), views = document.createElement("td");
-      country.scope = "row";
-      country.textContent = name(code);
-      views.textContent = totals[code] ? totals[code].toLocaleString("en") : "Fewer than 5";
-      line.append(country, views);
-      return line;
+    function line(text, views, kind) {
+      const row = document.createElement("tr"), head = document.createElement("th"), cell = document.createElement("td");
+      head.scope = "row";
+      head.textContent = text;
+      cell.textContent = views;
+      row.className = kind;
+      row.append(head, cell);
+      return row;
+    }
+    table.replaceChildren(...ranked.concat(data.few).flatMap(function (code) {
+      return [line(name(code), totals[code] ? totals[code].toLocaleString("en") : "Fewer than 5", "is-country")]
+        .concat(cities.filter(function (c) { return c.country === code && c.city !== name(code); }).map(function (c) {
+          return line(cityName(c), c.views.toLocaleString("en"), "is-city");
+        }));
     }));
     const since = data.since && new Date(data.since + "-01T00:00:00Z");
     root.querySelector(".visit-since").textContent = since
       ? "Counted since " + since.toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" }) + "." : "";
     root.hidden = false;
+    drawCities();
   }
 
   function hideTip() { tip.hidden = true; }
   function point(event) {
     const box = svg.getBoundingClientRect(), scale = WIDTH / box.width;
     const x = (event.clientX - box.left) * scale, y = (event.clientY - box.top) * scale;
+    // Cities first: close neighbours share one label.
+    const near = circles.map(function (c) { return { c: c, d: Math.hypot(c.x - x, c.y - y) }; })
+      .filter(function (n) { return n.d < Math.max(+n.c.node.getAttribute("r"), 10 * scale); })
+      .sort(function (a, b) { return b.c.city.views - a.c.city.views; });
+    if (near.length) {
+      const lines = near.slice(0, 5).map(function (n) {
+        return cityName(n.c.city) + ": " + n.c.city.views.toLocaleString("en") + " views";
+      });
+      if (near.length > 5) lines.push("and " + (near.length - 5) + " more nearby");
+      return showTip(lines.join("\n"), near[0].c.x / scale, near[0].c.y / scale, box.width);
+    }
     let best = null, distance = Math.max(STEP, 14 * scale);
     points.forEach(function (p) {
       const d = Math.hypot(p[0] - x, p[1] - y);
       if (d < distance && p[2] !== "-") { distance = d; best = p; }
     });
     if (!best) return hideTip();
-    tip.textContent = name(best[2]) + ": " + label(best[2]).replace(/^[A-Z]/, function (c) { return c.toLowerCase(); });
+    showTip(name(best[2]) + ": " + label(best[2]).replace(/^[A-Z]/, function (c) { return c.toLowerCase(); }),
+      best[0] / scale, best[1] / scale, box.width);
+  }
+  function showTip(text, x, y, width) {
+    tip.textContent = text;
     tip.hidden = false;
     const half = tip.offsetWidth / 2;
-    tip.style.left = Math.min(Math.max(best[0] / scale, half), box.width - half) + "px";
-    tip.style.top = best[1] / scale + "px";
+    tip.style.left = Math.min(Math.max(x, half), width - half) + "px";
+    tip.style.top = y + "px";
   }
   svg.addEventListener("pointermove", point);
   svg.addEventListener("pointerdown", point);
   stage.addEventListener("pointerleave", hideTip);
+
+  if (window.ResizeObserver) new ResizeObserver(drawCities).observe(stage);
 
   // The section stays hidden until there are numbers to show.
   function load() {

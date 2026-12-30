@@ -174,7 +174,7 @@
 
         <h2>One visit, one row</h2>
         <p>The tracker sends updates while you read, so a single visit could easily be counted several times. Each visit gets its own ID, and later updates change the same row. Reading time only counts while the page is visible, and pauses after a minute without any activity.</p>
-        <p>For the long run, the Worker keeps one more thing: how many page views each country had each month. That total has no IP address, page or visitor in it, and it feeds the <a href="/projects#visitors">live map on the projects page</a>.</p>
+        <p>For the long run, the Worker keeps one more thing: how many page views each country and city had each month. That total has no IP address, page or visitor in it, and it feeds the <a href="/projects#visitors">live map on the projects page</a>.</p>
 
         <h2>Break-in attempts are kept apart</h2>
         <p>Bots constantly ask websites for files that might hold passwords. The Worker sorts 13 common kinds into fixed labels, and the dashboard shows them separately from real readers. IP addresses are kept for 7 days by default, to help look into those attempts.</p>
@@ -198,7 +198,7 @@
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
   <script src="/scripts/article-reader.js" defer></script>
-  <script src="/scripts/case-analytics.js?v=20261230b" defer></script>
+  <script src="/scripts/case-analytics.js?v=20261230c" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/projects/analytics-worker" defer></script>
 </body>
 
