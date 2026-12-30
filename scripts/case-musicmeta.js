@@ -362,6 +362,16 @@
         return;
       }
       $("song-title").textContent = song.title;
+      if (name === SAMPLE) {
+        // The sample's licence asks for a credit: the title links to the original.
+        const link = document.createElement("a");
+        link.href = "https://archive.org/details/jamendo-118684";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.title = "Original song, licensed CC BY 3.0. The sample here is shortened.";
+        link.textContent = song.title;
+        $("song-title").replaceChildren(link);
+      }
       $("song-artist").textContent = song.artist;
       $("song-old").textContent = name;
       show("song-album", song.album && song.album + (song.date ? " (" + song.date.slice(0, 4) + ")" : ""));

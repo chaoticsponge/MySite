@@ -341,6 +341,12 @@
   font-size: 1.15rem;
 }
 
+.song-details .song-title a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
 .song-details dl {
   display: grid;
   grid-template-columns: 4.5rem minmax(0, 1fr);
