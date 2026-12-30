@@ -65,7 +65,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "MusicMeta",
-      "url": "https://github.com/chaoticsponge/musicmeta",
+      "url": "https://emmr.me/projects/musicmeta",
       "about": "Music metadata project."
     },
     {
@@ -77,7 +77,7 @@
     {
       "@type": "SoftwareSourceCode",
       "name": "Cloudflare Analytics Worker",
-      "url": "https://github.com/chaoticsponge/analytics_worker",
+      "url": "https://emmr.me/projects/analytics-worker",
       "programmingLanguage": "JavaScript",
       "about": "Processes analytics events in a Cloudflare Worker and ships them to D1."
     },
@@ -226,6 +226,37 @@
       <article class="project-card">
         <div class="project-card-content">
           <figure class="project-thumb">
+            <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1764186518/analytics_cdt16h.webp"
+              alt="Cloudflare Analytics Worker thumbnail" width="1025" height="1025" loading="lazy" />
+            <p class="project-description">Cloudflare Worker that processes analytics events and sends them to a D1
+              database. Includes python script for analytics viewing.</p>
+          </figure>
+          <a class="project-card-top project-card-link" href="/projects/analytics-worker">
+            <h2 class="project-title">Cloudflare Analytics Worker</h2>
+            <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
+          </a>
+          <p class="project-category">Case study • JavaScript • Cloudflare Worker</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <figure class="project-thumb">
+            <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1783787031/1post-run_mte5pz.png"
+              alt="MusicMeta thumbnail" width="1300" height="1300" loading="lazy" />
+            <p class="project-description">Turns songs with messy file names into tagged ones, with the cover and lyrics. Try it in your browser.</p>
+          </figure>
+          <a class="project-card-top project-card-link" href="/projects/musicmeta">
+            <h2 class="project-title">MusicMeta</h2>
+            <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
+          </a>
+          <p class="project-category">Case study • Music • Metadata</p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-content">
+          <figure class="project-thumb">
             <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1783786875/1antonysite_gyotij.jpg"
               alt="Antony's portfolio and consulting site thumbnail" width="1292" height="1292" loading="lazy" />
             <p class="project-description">Portfolio and consulting website built for Antony.</p>
@@ -236,22 +267,6 @@
             <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
           </a>
           <p class="project-category">Portfolio • Consulting</p>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-card-content">
-          <figure class="project-thumb">
-            <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1783787031/1post-run_mte5pz.png"
-              alt="MusicMeta thumbnail" width="1300" height="1300" loading="lazy" />
-            <p class="project-description">Music metadata project for organizing and working with track information.</p>
-          </figure>
-          <a class="project-card-top project-card-link" href="https://github.com/chaoticsponge/musicmeta"
-            target="_blank" rel="noopener" aria-label="View project on GitHub">
-            <h2 class="project-title">MusicMeta</h2>
-            <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
-          </a>
-          <p class="project-category">Music • Metadata</p>
         </div>
       </article>
 
@@ -269,23 +284,6 @@
             <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
           </a>
           <p class="project-category">Email • Productivity</p>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="project-card-content">
-          <figure class="project-thumb">
-            <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1764186518/analytics_cdt16h.webp"
-              alt="Cloudflare Analytics Worker thumbnail" width="1025" height="1025" loading="lazy" />
-            <p class="project-description">Cloudflare Worker that processes analytics events and sends them to a D1
-              database. Includes python script for analytics viewing.</p>
-          </figure>
-          <a class="project-card-top project-card-link" href="https://github.com/chaoticsponge/analytics_worker"
-            target="_blank" rel="noopener" aria-label="View project on GitHub">
-            <h2 class="project-title">Cloudflare Analytics Worker</h2>
-            <img src="/assets/icons/arrow-outward.svg" alt="" width="24" height="24" />
-          </a>
-          <p class="project-category">JavaScript • Cloudflare Worker</p>
         </div>
       </article>
 
@@ -348,19 +346,7 @@
   <script src="/scripts/theme-toggle.js" defer></script>
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
-  <script data-analytics-src="/scripts/analytics.js">
-    (function () {
-      var analyticsSrc = document.currentScript && document.currentScript.dataset.analyticsSrc;
-      if (!analyticsSrc) return;
-      window.addEventListener("load", function () {
-        var script = document.createElement("script");
-        script.src = analyticsSrc;
-        script.async = true;
-        script.defer = true;
-        document.head.appendChild(script);
-      });
-    })();
-  </script>
+  <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/projects" defer></script>
   <script>
     document.fonts.ready.then(() => {
       document.documentElement.style.visibility = '';

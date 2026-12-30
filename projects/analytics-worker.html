@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
+  <title>Cloudflare Analytics Worker | Emmanuel Rodriguez</title>
+  <script>
+    (function () {
+      var key = "theme";
+      var stored = "";
+      try {
+        stored = localStorage.getItem(key);
+      } catch (e) { }
+      var prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/casestudy.css?v=20261231" />
+
+  <meta name="description" content="How I rebuilt my self-hosted website analytics on Cloudflare to store less about each visitor and still show which pages get read." />
+  <meta name="author" content="Emmanuel Rodriguez" />
+  <link rel="canonical" href="https://emmr.me/projects/analytics-worker" />
+  <link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez's blog" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Cloudflare Analytics Worker" />
+  <meta property="og:description" content="How I rebuilt my self-hosted website analytics on Cloudflare to store less about each visitor and still show which pages get read." />
+  <meta property="og:url" content="https://emmr.me/projects/analytics-worker" />
+  <meta property="og:site_name" content="emmr.me" />
+  <meta property="og:image" content="https://emmr.me/assets/og/analytics-worker.jpg" />
+  <meta property="og:image:alt" content="Cloudflare Analytics Worker, with a table of what each version stores." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloudflare Analytics Worker" />
+  <meta name="twitter:description" content="How I rebuilt my self-hosted website analytics on Cloudflare to store less about each visitor and still show which pages get read." />
+  <meta name="twitter:image" content="https://emmr.me/assets/og/analytics-worker.jpg" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cloudflare Analytics Worker",
+  "description": "How I rebuilt my self-hosted website analytics on Cloudflare to store less about each visitor and still show which pages get read.",
+  "url": "https://emmr.me/projects/analytics-worker",
+  "image": "https://emmr.me/assets/og/analytics-worker.jpg",
+  "datePublished": "2026-12-30",
+  "mainEntityOfPage": "https://emmr.me/projects/analytics-worker",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuel Rodriguez"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "emmr.me"
+  }
+}
+</script>
+
+  <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="/favicon/favicon-196x196.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="home-page">
+  <nav class="sidebar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/aboutme">About Me</a></li>
+      <li><a href="/blogpage">Blog</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/photos">Photos</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="/" title="Home">
+        <img src="/assets/icons/home-rounded.svg" alt="Home icon" width="24" height="24" />
+      </a>
+      <a href="/aboutme">
+        <img src="/assets/icons/account-box.svg" alt="About Me icon" width="24" height="24" />
+        <span>About Me</span>
+      </a>
+      <a href="/blogpage" title="Blog">
+        <img src="/assets/icons/edit-square-rounded.svg" alt="Blog icon" width="24" height="24" />
+      </a>
+      <a href="/projects" title="Projects">
+        <img src="/assets/icons/github-box.svg" alt="Projects icon" width="24" height="24" />
+        <span>Projects</span>
+      </a>
+      <a href="/photos" title="Photos">
+        <img src="/assets/icons/android-camera.svg" alt="Photos icon" width="24" height="24" />
+      </a>
+      <a href="https://t.me/spongier" target="_blank" title="Telegram">
+        <img src="/assets/icons/telegram.svg" alt="Telegram icon" width="24" height="24" />
+        <span>Telegram</span>
+      </a>
+      <a href="https://linkedin.com/in/emmrod19" target="_blank" title="LinkedIn">
+        <img src="/assets/icons/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
+    <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
+  </button>
+
+  <div class="page-wrapper">
+    <main class="article-container case-study">
+      <article>
+        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span>Cloudflare Analytics Worker</span>
+        </nav>
+
+        <h1>Cloudflare Analytics Worker</h1>
+        <p class="case-lead">Website analytics I host myself. The first version kept almost everything it was sent. The second is built to keep less.</p>
+        <ul class="case-facts">
+          <li>November 2025, rebuilt November 2026</li>
+          <li>JavaScript, Python, Cloudflare Workers, D1</li>
+          <li><a href="https://github.com/chaoticsponge/analytics_worker" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+
+        <figure class="demo">
+          <div class="visit-form">
+            <label for="visit-path">Pretend to visit a page</label>
+            <input id="visit-path" type="text" value="/account/sam?token=8f2c91" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <button type="button" data-visit="/account/sam?token=8f2c91">A private link</button>
+            <button type="button" data-visit="/blog/wireshark?ref=newsletter">An article</button>
+            <button type="button" data-visit="/old/.env.backup">A break-in attempt</button>
+          </div>
+          <table class="stored">
+            <thead><tr><th scope="col">Stored</th><th scope="col">First version</th><th scope="col">Second version</th></tr></thead>
+            <tbody id="stored-rows"></tbody>
+          </table>
+          <figcaption>The browser line is your own, read on this page. This demo doesn’t send or save anything.</figcaption>
+        </figure>
+
+        <h2>Why I host my own</h2>
+        <p>I trust myself with the data, and I can build it, so why depend on someone else?</p>
+        <p>I rebuilt it because I care about privacy. I realised I might be collecting more than I’d want someone else to collect about me.</p>
+
+        <h2>Only pages I’ve named get counted by name</h2>
+        <p>A web address can carry a name, a search or a login token. The first version stored the full address. The second only stores addresses on a list I approve, and everything else becomes “unlisted”.</p>
+        <p>The browser’s long description of itself gets the same treatment. The Worker reads it once to work out something like “mobile, iOS, Safari”, then throws it away. If a browser asks not to be tracked, nothing is recorded.</p>
+
+        <h2>One visit, one row</h2>
+        <p>The tracker sends updates while you read, so a single visit could easily be counted several times. Each visit gets its own ID, and later updates change the same row. Reading time only counts while the page is visible, and pauses after a minute without any activity.</p>
+
+        <h2>Break-in attempts are kept apart</h2>
+        <p>Bots constantly ask websites for files that might hold passwords. The Worker sorts 13 common kinds into fixed labels, and the dashboard shows them separately from real readers. IP addresses are kept for 7 days by default, to help look into those attempts.</p>
+        <p>The dashboard itself is a small Python program that only runs on my computer.</p>
+
+        <h2>Where it stops</h2>
+        <p>This is less data, not no data. It counts browsers rather than people, and a bot that behaves like a person can still slip through. This website now runs the second version.</p>
+
+        <h2>What the numbers are for</h2>
+        <p>They show me which articles were worth reading and where people spent their time, so I know what to build on next.</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      document.documentElement.style.visibility = '';
+    });
+  </script>
+  <script src="/scripts/theme-toggle.js" defer></script>
+  <script src="/scripts/mobile-nav.js" defer></script>
+  <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/article-reader.js" defer></script>
+  <script src="/scripts/case-analytics.js?v=20261230" defer></script>
+  <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/projects/analytics-worker" defer></script>
+</body>
+
+</html>

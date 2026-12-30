@@ -78,3 +78,20 @@ The supported filter topics are `cybersecurity`, `tech`, `blockchain`, `educatio
 ## Fly.io
 
 Legacy files for fly.io have not been removed e.g. Dockerfile for preservation. Not required for github/cloudflare pages.
+
+## Analytics v2
+
+`scripts/analytics.js` follows the v2 tracker from
+https://github.com/chaoticsponge/analytics_worker/blob/main/SAMPLE_ANALYTICS.js.
+Each page loads it once using `defer`, a `data-endpoint`, and a fixed `data-page`
+matching its clean canonical path (error pages use `/301`, `/403`, and `/404`).
+The versioned script URL prevents an old cached tracker from being reused.
+
+When adding a page, copy the script tag from an existing page and set its own
+`data-page`. Add that same path to `vars.PUBLIC_PATHS` in the analytics Worker's
+private configuration and redeploy that Worker. Unapproved paths are grouped as
+`/[unlisted]`. Do not derive public page names from arbitrary requested URLs.
+
+The tracker needs the v2 analytics Worker and its D1 migration. The old Worker
+does not handle v2 cumulative updates correctly.
+Do not commit the Worker's private configuration to this blog repository.

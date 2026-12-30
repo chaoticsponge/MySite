@@ -271,3 +271,131 @@
     color: var(--color-meta);
   }
 }
+
+/* MusicMeta: a file name becomes a song */
+.song-drop {
+  border-radius: var(--radius);
+}
+
+.song-drop.over {
+  outline: 3px dashed var(--color-text);
+  outline-offset: 8px;
+}
+
+.song-card {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.song-cover {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(circle, var(--color-bg) 0 4%, #b8472f 4.5% 17%, transparent 17.5%),
+    repeating-radial-gradient(circle, #17181a 0 3px, #26282b 4px 5px);
+}
+
+.song-card.busy .song-cover {
+  animation: song-spin 2s linear infinite;
+  border-radius: 50%;
+}
+
+.song-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+
+.song-cover img:not([src]) {
+  display: none;
+}
+
+.song-details p {
+  margin: 0;
+}
+
+.song-details .song-title {
+  font-family: monospace;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.song-card.done .song-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.song-details .song-artist {
+  margin-top: 0.4rem;
+  font-size: 1.15rem;
+}
+
+.song-details dl {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.45rem 1rem;
+  margin: 1.4rem 0 0;
+}
+
+.song-card:not(.done) dl {
+  display: none;
+}
+
+.song-details dt {
+  color: var(--color-meta);
+}
+
+.song-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.song-details .missing,
+#song-old {
+  color: var(--color-meta);
+}
+
+#song-old {
+  text-decoration: line-through;
+}
+
+.song-details audio {
+  width: 100%;
+  margin-top: 1.4rem;
+}
+
+.song-details audio[hidden] {
+  display: none;
+}
+
+#song-save:disabled {
+  opacity: 0.5;
+}
+
+@keyframes song-spin {
+  to { transform: rotate(1turn); }
+}
+
+@media (max-width: 600px) {
+  .song-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song-card.busy .song-cover {
+    animation: none;
+  }
+}

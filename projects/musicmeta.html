@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, noai, noimageai" />
+  <title>MusicMeta | Emmanuel Rodriguez</title>
+  <script>
+    (function () {
+      var key = "theme";
+      var stored = "";
+      try {
+        stored = localStorage.getItem(key);
+      } catch (e) { }
+      var prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored || (prefersDark ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/casestudy.css?v=20261231" />
+
+  <meta name="description" content="Try MusicMeta in your browser: give it an MP3 with a messy name, and it finds the title, artist, album, cover and lyrics and saves them into the file." />
+  <meta name="author" content="Emmanuel Rodriguez" />
+  <link rel="canonical" href="https://emmr.me/projects/musicmeta" />
+  <link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez's blog" href="/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="MusicMeta" />
+  <meta property="og:description" content="Try MusicMeta in your browser: give it an MP3 with a messy name, and it finds the title, artist, album, cover and lyrics and saves them into the file." />
+  <meta property="og:url" content="https://emmr.me/projects/musicmeta" />
+  <meta property="og:site_name" content="emmr.me" />
+  <meta property="og:image" content="https://emmr.me/assets/og/musicmeta.jpg" />
+  <meta property="og:image:alt" content="MusicMeta, turning a messy file name into a tagged song." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MusicMeta" />
+  <meta name="twitter:description" content="Try MusicMeta in your browser: give it an MP3 with a messy name, and it finds the title, artist, album, cover and lyrics and saves them into the file." />
+  <meta name="twitter:image" content="https://emmr.me/assets/og/musicmeta.jpg" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "MusicMeta",
+  "description": "Try MusicMeta in your browser: give it an MP3 with a messy name, and it finds the title, artist, album, cover and lyrics and saves them into the file.",
+  "url": "https://emmr.me/projects/musicmeta",
+  "image": "https://emmr.me/assets/og/musicmeta.jpg",
+  "datePublished": "2026-12-30",
+  "mainEntityOfPage": "https://emmr.me/projects/musicmeta",
+  "author": {
+    "@type": "Person",
+    "name": "Emmanuel Rodriguez"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "emmr.me"
+  }
+}
+</script>
+
+  <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-touch-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-touch-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-touch-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-touch-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="196x196" href="/favicon/favicon-196x196.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+</head>
+
+<body class="home-page">
+  <nav class="sidebar">
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/aboutme">About Me</a></li>
+      <li><a href="/blogpage">Blog</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/photos">Photos</a></li>
+    </ul>
+
+    <div class="social-links">
+      <a href="/" title="Home">
+        <img src="/assets/icons/home-rounded.svg" alt="Home icon" width="24" height="24" />
+      </a>
+      <a href="/aboutme">
+        <img src="/assets/icons/account-box.svg" alt="About Me icon" width="24" height="24" />
+        <span>About Me</span>
+      </a>
+      <a href="/blogpage" title="Blog">
+        <img src="/assets/icons/edit-square-rounded.svg" alt="Blog icon" width="24" height="24" />
+      </a>
+      <a href="/projects" title="Projects">
+        <img src="/assets/icons/github-box.svg" alt="Projects icon" width="24" height="24" />
+        <span>Projects</span>
+      </a>
+      <a href="/photos" title="Photos">
+        <img src="/assets/icons/android-camera.svg" alt="Photos icon" width="24" height="24" />
+      </a>
+      <a href="https://t.me/spongier" target="_blank" title="Telegram">
+        <img src="/assets/icons/telegram.svg" alt="Telegram icon" width="24" height="24" />
+        <span>Telegram</span>
+      </a>
+      <a href="https://linkedin.com/in/emmrod19" target="_blank" title="LinkedIn">
+        <img src="/assets/icons/linkedin.svg" alt="LinkedIn icon" width="24" height="24" />
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" type="button" aria-label="Toggle theme">
+    <img data-theme-icon="light" src="/assets/icons/sunny-loop.svg" alt="Light theme icon">
+    <img data-theme-icon="dark" src="/assets/icons/moon-rising-twotone-alt-loop.svg" alt="Dark theme icon">
+  </button>
+
+  <div class="page-wrapper">
+    <main class="article-container case-study">
+      <article>
+        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/projects">Projects</a>
+          <span aria-hidden="true">/</span>
+          <span>MusicMeta</span>
+        </nav>
+
+        <h1>MusicMeta</h1>
+        <p class="case-lead">Give it a song with a messy file name. It works out what the song is, then fills in the title, artist, album, cover and lyrics.</p>
+        <ul class="case-facts">
+          <li>June 2026</li>
+          <li>Python, FFmpeg, MusicBrainz, LRCLIB</li>
+          <li><a href="https://github.com/chaoticsponge/musicmeta" target="_blank" rel="noopener">Code on GitHub</a></li>
+        </ul>
+
+        <figure class="demo">
+          <div class="song-drop" id="song-drop">
+            <form class="visit-form" id="song-form">
+              <label for="song-name">Name of the file</label>
+              <input id="song-name" type="text" value="Shot Down (Official Video)_Josh Woodward.mp3" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button type="submit">Look it up</button>
+              <button type="button" id="song-choose">Choose an MP3</button>
+              <button type="button" id="song-sample" data-src="/assets/projects/shot-down-sample.mp3">Use the sample song</button>
+              <input type="file" id="song-file" accept=".mp3,audio/mpeg" hidden />
+            </form>
+            <div class="song-card" id="song-card">
+              <div class="song-cover"><img id="song-art" alt="" /></div>
+              <div class="song-details">
+                <p class="song-title" id="song-title">Shot Down (Official Video)_Josh Woodward.mp3</p>
+                <p class="song-artist" id="song-artist"></p>
+                <dl>
+                  <dt>Album</dt><dd id="song-album"></dd>
+                  <dt>Track</dt><dd id="song-track"></dd>
+                  <dt>Lyrics</dt><dd id="song-lyrics"></dd>
+                  <dt>Was</dt><dd id="song-old"></dd>
+                </dl>
+                <audio id="song-player" controls hidden></audio>
+              </div>
+            </div>
+            <div class="demo-controls">
+              <button type="button" id="song-save" disabled>Save the tagged MP3</button>
+              <p class="receipt" id="song-status" role="status">Pick a song, or look up the name above.</p>
+            </div>
+          </div>
+          <figcaption>Your song stays on your device. Its title and artist are sent to MusicBrainz and LRCLIB, and the cover comes from the Internet Archive. The sample is the first minute of <a href="https://archive.org/details/jamendo-118684" target="_blank" rel="noopener">“Shot Down” by Josh Woodward</a>, shortened, under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</figcaption>
+        </figure>
+
+        <h2>Why I built it</h2>
+        <p>I had a library of songs from my YouTube playlists and wanted to move it to my new music setup on Jellyfin. The file names were a mess, so I built this to clean them up first.</p>
+
+        <h2>The file name is the only clue</h2>
+        <p>A downloaded song often arrives with nothing but a name, and the name is full of things like “Official Video”, “Lyrics” or “4K”. MusicMeta removes those first. Then it works out which part is the title and which is the artist, and tries them the other way round if nothing comes up.</p>
+
+        <h2>A wrong answer is worse than none</h2>
+        <p>MusicBrainz returns up to ten possible songs for a search. MusicMeta scores how close each one is to the file name and only accepts a match of 82% or more. If the name has no artist, the title alone has to reach 96%, because so many songs share a title.</p>
+        <p>When nothing is close enough, the file is left alone so I can fix the name and try again. Some songs never match on their own, so the tool also has a list of 44 names I corrected by hand.</p>
+        <p>Getting that clean-up right was the hardest part, but it didn’t take too long once I got the hang of it.</p>
+
+        <h2>Old tags go, new tags stay in the file</h2>
+        <p>The old tags are cleared before the new ones are written, and the sound itself is copied as it is. Lyrics are saved inside the song too, with their timings when there are any. If a song looks like a hymn and has no lyrics on LRCLIB, the Python version also checks Hymnary.</p>
+
+        <h2>What changed for this page</h2>
+        <p>The original is a Python tool that works through a whole folder and handles MP3, M4A, FLAC, Ogg and Opus. For this page the matching and the tag writing were rewritten in JavaScript, so nothing needs installing and no song is uploaded. It takes one MP3 at a time. If a name has no artist and several artists share the title, this version asks for the artist instead of picking one.</p>
+
+        <h2>Where it stops</h2>
+        <p>It can only find songs that people have added to MusicBrainz, and covers and lyrics are missing for some of them. MusicBrainz also asks for no more than one search a second, so a big folder takes a while.</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    document.fonts.ready.then(() => {
+      document.documentElement.style.visibility = '';
+    });
+  </script>
+  <script src="/scripts/theme-toggle.js" defer></script>
+  <script src="/scripts/mobile-nav.js" defer></script>
+  <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/article-reader.js" defer></script>
+  <script src="/scripts/case-musicmeta.js?v=20261230" defer></script>
+  <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/projects/musicmeta" defer></script>
+</body>
+
+</html>

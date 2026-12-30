@@ -243,19 +243,7 @@
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
   <script src="/scripts/photo-lightbox.js" defer></script>
-      <script data-analytics-src="/scripts/analytics.js">
-      (function () {
-        var analyticsSrc = document.currentScript && document.currentScript.dataset.analyticsSrc;
-        if (!analyticsSrc) return;
-        window.addEventListener("load", function () {
-          var script = document.createElement("script");
-          script.src = analyticsSrc;
-          script.async = true;
-          script.defer = true;
-          document.head.appendChild(script);
-        });
-      })();
-    </script>
+      <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/photos" defer></script>
 
 </body>
 

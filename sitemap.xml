@@ -115,6 +115,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://emmr.me/projects/analytics-worker</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://emmr.me/projects/musicmeta</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://emmr.me/projects/parkpal</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
