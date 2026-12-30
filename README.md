@@ -29,9 +29,15 @@ flyctl deploy --remote-only
 - To add a photo, follow the steps at the top of the script. Photos live in `assets/home/`.
 - When you change either file, bump its `?v=` date in `index.html`.
 
+## Blog list pictures
+
+- Each post on `blogpage.html` shows a picture from `assets/blog/`, named after the article file: `SLUG.svg` for a black and white drawing (the colour behind it is added for you) or `SLUG.webp` for a 1200x420 photo.
+- Without one, the post gets the default drawing for its folder. Run `python3 scripts/publish.py` after adding a picture.
+- `scripts/blog-pictures.js` draws them and `assets/blogpage.css` styles the rows. When you change either file, bump its `?v=` date in `blogpage.html`.
+
 ## Project case studies
 
-- Pages live in `projects/` and use `assets/articlestyle.css` plus `assets/casestudy.css`. Each one has its own demo script, `scripts/case-*.js`.
+- Pages live in `projects/` and use `assets/articlestyle.css` plus `assets/casestudy.css`. Each one has its own demo script, `scripts/case-*.js`. The AI Minecraft Bot page has no demo box: its house builds beside the text as the page scrolls (`assets/case-minecraft.css`).
 - To add one, copy an existing page, then point its card on `projects.html` at the new page and add "Case study" to the card.
 - When you change a demo script or `casestudy.css`, bump its `?v=` date in the pages that use it.
 

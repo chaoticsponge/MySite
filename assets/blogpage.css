@@ -1,0 +1,83 @@
+/* Blog list: each post is a row of the page grid that ends in its picture.
+   Drawn by /scripts/blog-pictures.js in 40px squares, like the page grid. */
+
+.blog-page {
+  --content-width: none;
+  --picture-width: clamp(240px, 36vw, 800px); /* the script reads this too */
+  background-attachment: scroll; /* the grid moves with the rows */
+}
+
+.blog-page .article-container {
+  padding-right: 0;
+}
+
+.blog-page .posts-section {
+  max-width: none;
+  padding-bottom: 3rem;
+}
+
+.blog-page .blog-filters {
+  max-width: 636px;
+  padding-right: var(--side-padding);
+}
+
+.blog-page .posts-list {
+  margin-left: calc(var(--side-padding) * -1);
+}
+
+.blog-page .posts-list li {
+  margin: 0 0 40px;
+}
+
+.blog-page .post-link {
+  position: relative;
+  min-height: 160px;
+  padding-left: var(--side-padding);
+}
+
+.blog-page .post-link:focus-visible {
+  outline-offset: -2px;
+}
+
+.blog-page .post-copy {
+  z-index: 1;
+  flex: 0 1 auto;
+  max-width: calc(100% - var(--picture-width) - 40px);
+}
+
+.blog-page .post-title {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.post-picture {
+  position: absolute;
+  top: 0;
+}
+
+@media (max-width: 1240px) {
+  .blog-page .post-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* Small screens: the picture sits centred above the title */
+@media (max-width: 860px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .blog-page {
+    --picture-width: 100vw;
+    background-position: calc(50vw - 20px) 0; /* centre a column of squares */
+  }
+
+  .blog-page .post-link {
+    display: block;
+    min-height: 0;
+    padding: 132px var(--side-padding) 0;
+  }
+
+  .blog-page .post-copy {
+    max-width: none;
+  }
+}

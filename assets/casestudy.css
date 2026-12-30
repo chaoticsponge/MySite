@@ -73,32 +73,12 @@
   opacity: 0.5;
 }
 
-/* Minecraft: the blueprint, block by block */
-.house-stage {
-  background: #a9c7dd;
-}
-
-:root[data-theme="dark"] .house-stage {
-  background: #18222f;
-}
-
-.house-stage canvas {
-  display: block;
-  width: 100%;
-  height: clamp(320px, 62vw, 600px);
-}
-
 .demo input[type="range"] {
   flex: 1 1 180px;
   min-width: 0;
   height: 44px;
   margin: 0;
   accent-color: var(--color-text);
-}
-
-.house-count {
-  flex: 0 0 11.5em;
-  font-variant-numeric: tabular-nums;
 }
 
 /* ParkPal: one bay per hour, two cars fit in each */

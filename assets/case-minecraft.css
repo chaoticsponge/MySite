@@ -1,0 +1,79 @@
+/* AI Minecraft Bot: the house beside the text goes up as the page scrolls.
+   Drawn by /scripts/case-minecraft.js. */
+.case-study {
+  --content-width: min(704px, 54vw);
+}
+
+/* The house needs the space that the wide reading setting would take */
+:root[data-reader-width="wide"] .case-study {
+  max-width: var(--content-width);
+}
+
+.scroll-house {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(var(--sidebar-width) + min(704px, 54vw));
+  pointer-events: none;
+}
+
+.scroll-house canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Small screens: a band that stays above the text */
+@media (max-width: 1000px) {
+  .home-page {
+    --house-height: min(28vh, 240px);
+  }
+
+  .case-study {
+    --content-width: 704px;
+  }
+
+  .page-wrapper {
+    padding-top: var(--house-height);
+  }
+
+  .case-study .article-breadcrumbs {
+    margin-top: 1rem;
+  }
+
+  .scroll-house {
+    bottom: auto;
+    left: var(--sidebar-width);
+    height: var(--house-height);
+    border-bottom: 1px solid var(--color-border);
+    background: inherit; /* the page and its grid */
+  }
+}
+
+@media (max-width: 860px) {
+  .scroll-house {
+    left: 0;
+  }
+}
+
+/* Phones on their side: beside the text again */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .case-study {
+    --content-width: 58vw;
+    margin-left: 0;
+  }
+
+  .page-wrapper {
+    padding-top: 0;
+  }
+
+  .scroll-house {
+    bottom: 0;
+    left: 58vw;
+    height: auto;
+    border: 0;
+    background: none;
+  }
+}

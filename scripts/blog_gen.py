@@ -11,15 +11,12 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 BLOG_PAGE = BASE_DIR / "blogpage.html"
 
-ICON_IT = "/assets/icons/laptop.svg"
-ICON_TRAVEL = "/assets/icons/airplane.svg"
-ICON_LEARNING = "/assets/icons/pencil.svg"
 PIN_ICON = "/assets/icons/pin.svg"
 
 BLOG_SOURCES = [
-    {"path": BASE_DIR / "blog", "icon": ICON_IT},
-    {"path": BASE_DIR / "travel", "icon": ICON_TRAVEL},
-    {"path": BASE_DIR / "educational", "icon": ICON_LEARNING},
+    {"path": BASE_DIR / "blog"},
+    {"path": BASE_DIR / "travel"},
+    {"path": BASE_DIR / "educational"},
 ]
 
 DEFAULT_AUTHOR = "Emmanuel Rodriguez"
@@ -513,15 +510,23 @@ def infer_topics(post_path, title):
     return list(dict.fromkeys(topics)) or ["educational"]
 
 
-def generate_post_entry(post_path, title, date_str, reading_time, icon):
-    """Generate HTML list item for a post with the provided icon."""
+def find_picture(post_path):
+    """Find a post's picture in assets/blog, or the default one for its folder."""
+    path = Path(post_path)
+    for name in (f"{path.stem}.svg", f"{path.stem}.webp"):
+        if (BASE_DIR / "assets" / "blog" / name).exists():
+            return f"/assets/blog/{name}"
+    return f"/assets/blog/default-{path.parent.name}.svg"
+
+
+def generate_post_entry(post_path, title, date_str, reading_time):
+    """Generate HTML list item for a post."""
     meta = f"{date_str} · {reading_time}" if reading_time else date_str
     public_href = to_public_href(post_path)
     topics = " ".join(infer_topics(post_path, title))
     return f"""
-  <li data-topics="{topics}">
+  <li data-topics="{topics}" data-picture="{find_picture(post_path)}">
     <a href="{public_href}" class="post-link">
-      <img class="post-icon" src="{icon}" alt="Post icon" />
       <span class="post-copy">
         <span class="post-title">{title}</span>
         <span class="post-meta">{meta}</span>
@@ -572,7 +577,6 @@ def update_blogpage():
 
     for source in BLOG_SOURCES:
         folder = source["path"]
-        icon = source["icon"]
 
         if not folder.exists():
             continue
@@ -597,7 +601,7 @@ def update_blogpage():
             posts.append(
                 (
                     display_dt,
-                    generate_post_entry(rel_path, title, date_str, reading_time, icon),
+                    generate_post_entry(rel_path, title, date_str, reading_time),
                 )
             )
 

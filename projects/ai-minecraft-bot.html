@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
   <link rel="stylesheet" href="/assets/casestudy.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/case-minecraft.css?v=20261230" />
 
   <meta name="description" content="How the AI Minecraft Bot works: a language model picks the next goal, and ordinary code does the mining, crafting and building." />
   <meta name="author" content="Emmanuel Rodriguez" />
@@ -150,17 +151,6 @@
           <li><a href="https://github.com/chaoticsponge/ai-minecraft-bot" target="_blank" rel="noopener">Code on GitHub</a></li>
         </ul>
 
-        <figure class="demo">
-          <div class="demo-stage house-stage"><canvas id="house" data-src="/assets/projects/medieval-house.json" role="img" aria-label="A timber-framed medieval house drawn from its blueprint, block by block"></canvas></div>
-          <div class="demo-controls">
-            <button type="button" id="house-play">Build it</button>
-            <button type="button" id="house-turn">Turn</button>
-            <input type="range" id="house-step" min="0" max="2581" value="2581" aria-label="Blocks placed" />
-            <span class="house-count" id="house-count"></span>
-          </div>
-          <figcaption>One of the designs I downloaded for the bot, drawn from the same file it reads. The bot starts a new building at the ground and works up.</figcaption>
-        </figure>
-
         <h2>The model never holds the controls</h2>
         <p>Asking a language model for every step would be slow, so it only makes the plan. It gets a summary of what the bot can see and carry, and answers with up to eight steps from a list of 32 allowed actions. Each plan is checked against a strict format before the bot moves. The model can’t run code or send server commands.</p>
         <p>Often the model isn’t asked at all. The bot first tries to match a message to commands it already understands, and every example task in the README is handled that way. This one goes straight to a mining plan:</p>
@@ -191,6 +181,10 @@ mine_resource
     </main>
   </div>
 
+  <div class="scroll-house">
+    <canvas data-src="/assets/projects/medieval-house.json" role="img" aria-label="A timber-framed medieval house that goes up block by block from an empty plot as you scroll"></canvas>
+  </div>
+
   <script>
     document.fonts.ready.then(() => {
       document.documentElement.style.visibility = '';
@@ -200,7 +194,7 @@ mine_resource
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
   <script src="/scripts/article-reader.js" defer></script>
-  <script src="/scripts/case-minecraft.js?v=20261230" defer></script>
+  <script src="/scripts/case-minecraft.js?v=20261230b" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/projects/ai-minecraft-bot" defer></script>
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
 </body>
