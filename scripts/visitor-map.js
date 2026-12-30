@@ -248,7 +248,42 @@
   const list = root.querySelector(".visit-top");
   const names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
   const paths = {}, points = [];
-  let totals = null, few = new Set(), cities = [], circles = [];
+  let totals = null, few = new Set(), cities = [], circles = [], ring = null;
+
+  // Hello in the languages browsers ask for.
+  const HELLO = {
+    af: "Hallo", ar: "مرحبا", az: "Salam", bg: "Здравейте", bn: "হ্যালো", bs: "Zdravo", ca: "Hola", cs: "Ahoj", da: "Hej",
+    de: "Hallo", el: "Γεια σας", en: "Hello", es: "Hola", et: "Tere", fa: "سلام", fi: "Hei", fil: "Kumusta", fr: "Bonjour",
+    he: "שלום", hi: "नमस्ते", hr: "Bok", hu: "Szia", hy: "Բարև", id: "Halo", is: "Halló", it: "Ciao", ja: "こんにちは",
+    ka: "გამარჯობა", kk: "Сәлем", km: "សួស្តី", ko: "안녕하세요", lo: "ສະບາຍດີ", lt: "Sveiki", lv: "Sveiki", mn: "Сайн байна уу",
+    ms: "Hai", my: "မင်္ဂလာပါ", ne: "नमस्ते", nl: "Hallo", no: "Hei", pl: "Cześć", pt: "Olá", ro: "Bună", ru: "Привет",
+    si: "ආයුබෝවන්", sk: "Ahoj", sl: "Živjo", sr: "Здраво", sv: "Hej", ta: "வணக்கம்", th: "สวัสดี", tr: "Merhaba",
+    uk: "Привіт", ur: "سلام", uz: "Salom", vi: "Xin chào", zh: "你好"
+  };
+  // Many people use an English browser, so then the place decides. Countries without one clear choice stay on English.
+  const LOCAL = {
+    ms: "MY BN", id: "ID", ja: "JP", ko: "KR", zh: "CN TW HK MO", th: "TH", vi: "VN", fil: "PH", km: "KH", lo: "LA", my: "MM",
+    ne: "NP", bn: "BD", ar: "AE SA QA KW BH OM JO LB EG IQ SY YE LY TN DZ MA", fa: "IR", he: "IL", tr: "TR", el: "GR CY",
+    de: "DE AT", fr: "FR MC", nl: "NL", es: "ES MX AR CO CL PE VE EC UY PY BO CR PA GT HN NI SV DO CU", pt: "PT BR", it: "IT SM",
+    da: "DK", sv: "SE", no: "NO", fi: "FI", is: "IS", et: "EE", lv: "LV", lt: "LT", pl: "PL", cs: "CZ", sk: "SK", hu: "HU",
+    ro: "RO MD", bg: "BG", hr: "HR", sr: "RS", sl: "SI", uk: "UA", ru: "RU", ka: "GE", hy: "AM", az: "AZ", kk: "KZ", uz: "UZ", mn: "MN"
+  };
+
+  function greet(you) {
+    const note = root.querySelector(".visit-hello");
+    if (!note || !you) return;
+    const same = { nb: "no", nn: "no", tl: "fil", iw: "he", in: "id" };
+    let language = (navigator.language || "en").toLowerCase().split("-")[0];
+    language = same[language] || language;
+    if (!HELLO[language] || language === "en") {
+      language = Object.keys(LOCAL).find(function (l) { return LOCAL[l].split(" ").includes(you.country); }) || "en";
+    }
+    const hello = document.createElement("bdi"), city = document.createElement("strong");
+    hello.lang = language;
+    hello.textContent = HELLO[language];
+    city.append(hello, ", " + you.city + "!");
+    note.replaceChildren(city, you.lat === null ? "" : " The ring on the map is you, roughly.");
+  }
 
   // The same projection as the dots (Natural Earth), so that cities land in the right place.
   function place(lat, lon) {
@@ -291,6 +326,7 @@
     if (!width) return;
     const scale = WIDTH / width, most = cities.length ? cities[0].views : 1, largest = 7 + width / 110;
     circles.forEach(function (c) { c.node.setAttribute("r", (2.5 + (largest - 2.5) * Math.sqrt(c.city.views / most)) * scale); });
+    if (ring) ring.setAttribute("r", 9 * scale);
   }
 
   // Two cities can share a name, so the region is added when a country has both.
@@ -330,6 +366,17 @@
       return { city: city, node: node, x: at[0], y: at[1] };
     });
     layer.replaceChildren(...circles.map(function (c) { return c.node; }));
+    const you = data.you;
+    greet(you);
+    ring = null;
+    if (you && you.lat !== null && you.lon !== null) {
+      const at = place(you.lat, you.lon);
+      ring = document.createElementNS(SVG, "circle");
+      ring.setAttribute("class", "you");
+      ring.setAttribute("cx", at[0].toFixed(1));
+      ring.setAttribute("cy", at[1].toFixed(1));
+      layer.append(ring);
+    }
     root.classList.toggle("has-cities", circles.length > 0);
 
     const top5 = cities.length

@@ -71,6 +71,20 @@
   .visit-map .is-new { animation: visit-new 0.7s ease-out 3; }
 }
 
+.visit-map circle.you {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visit-map circle.you { animation: you-here 2.4s ease-in-out infinite; }
+}
+
+@keyframes you-here {
+  50% { stroke-opacity: 0.25; }
+}
+
 @keyframes city-new {
   50% { stroke-width: 9; }
 }
@@ -146,6 +160,11 @@
   font: 600 var(--font-size-body)/1.4 var(--font-body);
 }
 
+.visitors .visit-hello {
+  margin: 0 0 1rem;
+  font-size: var(--font-size-body);
+}
+
 .visitors .visit-top {
   gap: 0.2rem 1.2rem;
   margin: 0;
@@ -155,4 +174,15 @@
 /* The cities take their colour from the photo beside them, like the links do. */
 .landing-page #visitors {
   --city: var(--home-accent);
+}
+
+/* Phones: just the map, without the list of places */
+@media (max-width: 860px) {
+  .visitors .visit-top {
+    display: none;
+  }
+
+  .visitors .visit-map {
+    margin-bottom: 0;
+  }
 }
