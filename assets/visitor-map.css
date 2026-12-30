@@ -1,0 +1,158 @@
+/* Live map of page views on the home page. */
+.visitors {
+  --dot: #d6d6d6;
+  --dot-1: #929292;
+  --dot-2: #6a6a6a;
+  --dot-3: #404040;
+  --dot-4: #0a0a0a;
+  --city: #d9480f;
+  margin: 1.8rem 0;
+}
+
+:root[data-theme="dark"] .visitors {
+  --dot: #2c2d33;
+  --dot-1: #6d7078;
+  --dot-2: #979aa2;
+  --dot-3: #c4c6cc;
+  --dot-4: #ffffff;
+  --city: #ff7a3d;
+}
+
+.visit-map {
+  position: relative;
+  aspect-ratio: 1000 / 420.8;
+  margin: 0 0 0.8rem;
+}
+
+.visit-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.visit-map path {
+  fill: none;
+  stroke: var(--dot);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.visit-map .level-1 { stroke: var(--dot-1); stroke-width: 4.6; }
+.visit-map .level-2 { stroke: var(--dot-2); stroke-width: 5.6; }
+.visit-map .level-3 { stroke: var(--dot-3); stroke-width: 6.8; }
+.visit-map .level-4 { stroke: var(--dot-4); stroke-width: 8; }
+
+/* With cities on top, the countries step back a little. */
+.visitors.has-cities {
+  --dot-1: #bdbdbd;
+  --dot-2: #a3a3a3;
+  --dot-3: #858585;
+  --dot-4: #666666;
+}
+
+:root[data-theme="dark"] .visitors.has-cities {
+  --dot-1: #45474f;
+  --dot-2: #5a5d66;
+  --dot-3: #73767f;
+  --dot-4: #8e929b;
+}
+
+.visit-map circle {
+  fill: var(--city);
+  fill-opacity: 0.55;
+  stroke: var(--city);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visit-map circle.is-new { animation: city-new 0.7s ease-out 3; }
+  .visit-map .is-new { animation: visit-new 0.7s ease-out 3; }
+}
+
+@keyframes city-new {
+  50% { stroke-width: 9; }
+}
+
+@keyframes visit-new {
+  50% { stroke-width: 14; }
+}
+
+.visit-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-small);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--font-size-small);
+  white-space: pre;
+  pointer-events: none;
+}
+
+.visit-key,
+.visit-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.visit-key {
+  gap: 0.6rem;
+  font-size: var(--font-size-small);
+  color: var(--color-meta);
+}
+
+.visit-key i {
+  border-radius: 50%;
+}
+
+.visit-key i:nth-of-type(1) { width: 5px; height: 5px; background: var(--dot-1); }
+.visit-key i:nth-of-type(2) { width: 7px; height: 7px; background: var(--dot-2); }
+.visit-key i:nth-of-type(3) { width: 9px; height: 9px; background: var(--dot-3); }
+.visit-key i:nth-of-type(4) { width: 11px; height: 11px; background: var(--dot-4); }
+
+.visit-key .key-city {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 1rem;
+}
+
+.has-cities .key-city { display: inline-flex; }
+.visit-key b { border-radius: 50%; border: 1.5px solid var(--city); background: color-mix(in srgb, var(--city) 55%, transparent); }
+.visit-key b:nth-of-type(1) { width: 7px; height: 7px; }
+.visit-key b:nth-of-type(2) { width: 14px; height: 14px; }
+
+.visit-top span {
+  color: var(--color-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Room for the list while it loads. */
+.visit-top {
+  min-height: 3.2rem;
+  align-content: flex-start;
+}
+
+
+.visitors h2 {
+  margin: 0 0 0.8rem;
+  font: 600 var(--font-size-body)/1.4 var(--font-body);
+}
+
+.visitors .visit-top {
+  gap: 0.2rem 1.2rem;
+  margin: 0;
+  font-size: var(--font-size-meta);
+}
+
+/* The cities take their colour from the photo beside them, like the links do. */
+.landing-page #visitors {
+  --city: var(--home-accent);
+}

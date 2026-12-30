@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/style.css?v=20261229" />
   <link rel="stylesheet" href="/assets/home.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/visitor-map.css?v=20261230" />
+  <noscript><style>.visitors { display: none; }</style></noscript>
   <script src="/scripts/home-photo.js?v=20261229" defer></script>
 
   <meta name="description" content="Emmanuel Rodriguez writes practical guides about cybersecurity and technology, alongside travel stories, photography, and software projects." />
@@ -141,12 +143,14 @@ Rodriguez</span><span class="typed-live" aria-hidden="true"></span></span></h1>
         I work on all sorts of stuff related to cybersecurity, AI, Blockchain and tech in general,
         which prompted me to start this website. Read more about that journey <a href="/aboutme">here</a>.
       </p>
+      <section class="visitors" id="visitors" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/countries">
+        <h2><a href="/projects/analytics-worker">Where this site is read</a>, live</h2>
+        <div class="visit-map"><div class="visit-tip" role="status" hidden></div></div>
+        <ol class="visit-top" aria-label="Places with the most views"></ol>
+      </section>
       <p>
-        When I'm not tinkering with Pis' or doomscrolling
-        <a href="https://www.theregister.com" target="_blank" rel="noopener">The Register</a>,
-        I like to spend my time bouldering, playing badminton, or occasionally diving.
-        I love travelling and exploring new cultures. I post <a href="/photos">photos on this page</a>. I
-        also try and keep track of movies I watch <a href="/movies/movies">here</a>.
+        I like bouldering, playing badminton and occasionally diving. I post <a href="/photos">photos on this page</a>
+        and keep track of movies I watch <a href="/movies/movies">here</a>.
       </p>
       <p>
         Feel free to reach out on <a href="https://t.me/spongier" title="Telegram">Telegram</a>, <a
@@ -161,6 +165,7 @@ Rodriguez</span><span class="typed-live" aria-hidden="true"></span></span></h1>
     <script src="/scripts/mobile-nav.js" defer></script>
     <script src="/scripts/command-palette.js" defer></script>
         <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/" defer></script>
+  <script data-cfasync="false" src="/scripts/visitor-map.js?v=20261230d" defer></script>
   <script src="/scripts/typed-name.js" defer></script>
   <script src="/scripts/cursor-glow.js" defer></script>
   <!-- Falling leaves (using /icons/leaf.svg) -->

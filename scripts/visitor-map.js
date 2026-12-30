@@ -246,7 +246,6 @@
   const stage = root.querySelector(".visit-map");
   const tip = root.querySelector(".visit-tip");
   const list = root.querySelector(".visit-top");
-  const table = root.querySelector("tbody");
   const names = window.Intl && Intl.DisplayNames ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
   const paths = {}, points = [];
   let totals = null, few = new Set(), cities = [], circles = [];
@@ -266,7 +265,7 @@
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", "0 0 " + WIDTH + " " + HEIGHT);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", "World map. Darker countries and bigger circles mean more page views. The same numbers are in the table below.");
+  svg.setAttribute("aria-label", "World map. Darker countries and bigger circles mean more page views. The places with the most views are listed below it.");
   Object.keys(DOTS).forEach(function (code) {
     let d = "";
     for (let i = 0; i < DOTS[code].length; i += 4) {
@@ -310,7 +309,7 @@
     totals = data.countries;
     few = new Set(data.few);
     const ranked = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-    if (!ranked.length && !few.size) return;
+    if (!ranked.length && !few.size) { root.hidden = true; return; }
     const old = new Map(cities.map(function (c) { return [c.country + c.region + c.city, c.views]; }));
     cities = data.cities || [];
     // Views vary a lot between countries, so the steps are even on a log scale.
@@ -343,23 +342,9 @@
       item.append(count);
       return item;
     }));
-    function line(text, views, kind) {
-      const row = document.createElement("tr"), head = document.createElement("th"), cell = document.createElement("td");
-      head.scope = "row";
-      head.textContent = text;
-      cell.textContent = views;
-      row.className = kind;
-      row.append(head, cell);
-      return row;
-    }
-    table.replaceChildren(...ranked.concat(data.few).flatMap(function (code) {
-      return [line(name(code), totals[code] ? totals[code].toLocaleString("en") : "Fewer than 5", "is-country")]
-        .concat(cities.filter(function (c) { return c.country === code && c.city !== name(code); }).map(function (c) {
-          return line(cityName(c), c.views.toLocaleString("en"), "is-city");
-        }));
-    }));
     const since = data.since && new Date(data.since + "-01T00:00:00Z");
-    root.querySelector(".visit-since").textContent = since
+    const note = root.querySelector(".visit-since");
+    if (note) note.textContent = since
       ? "Counted since " + since.toLocaleDateString("en", { month: "long", year: "numeric", timeZone: "UTC" }) + "." : "";
     root.hidden = false;
     drawCities();
@@ -402,13 +387,13 @@
 
   if (window.ResizeObserver) new ResizeObserver(drawCities).observe(stage);
 
-  // The section stays hidden until there are numbers to show.
+  // The section holds its space while the numbers load, and goes away if there are none to show.
   function load() {
     if (document.hidden) return;
     fetch(root.dataset.endpoint)
       .then(function (response) { if (!response.ok) throw new Error(response.status); return response.json(); })
       .then(show)
-      .catch(function () { });
+      .catch(function () { if (!totals) root.hidden = true; });
   }
   load();
   setInterval(load, 65000);
