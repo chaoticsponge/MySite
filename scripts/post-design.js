@@ -1,35 +1,11 @@
 /*
  * Shared design of the tech and explainer posts, styled by /assets/post.css.
- * Colours the code blocks and draws the pictures at the top and in "read next",
- * in 40px squares like the blog list (/scripts/blog-pictures.js).
+ * Draws the pictures at the top and in "read next", in 40px squares like the blog list (/scripts/blog-pictures.js).
  *
  * blog_gen.py sets data-picture, data-seed and --ground so they match the list.
  */
 (function () {
   const CELL = 40;
-
-  // Code colours come from the text, so posts need no extra markup
-  function escape(text) {
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-  document.querySelectorAll(".mac-terminal code").forEach(function (code) {
-    if (code.children.length) return;
-    // Leave out blank lines around the code and any indent that every line shares
-    const lines = code.textContent.replace(/^(\s*\n)+/, "").trimEnd().split("\n");
-    const indent = Math.min(...lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.search(/\S/); }));
-    code.innerHTML = lines.map(function (full) {
-      const line = full.slice(indent);
-      if (/^\s*#/.test(line)) return `<span class="c">${escape(line)}</span>`;
-      // Words such as "and" are only operators inside a Wireshark filter
-      const filter = /==|^(frame|host) /.test(line);
-      const pieces = filter
-        ? /("[^"]*"|==|→|\b(?:and|or|not|contains)\b)/
-        : /("[^"]*"|&&|→|\bsudo\b)/;
-      return line.split(pieces).map(function (part, i) {
-        return i % 2 ? `<span class="${part[0] === '"' ? "s" : "o"}">${escape(part)}</span>` : escape(part);
-      }).join("");
-    }).join("\n");
-  });
 
   // The same square always gets the same number from 0 to 1
   function noise(x, y, seed) {

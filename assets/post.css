@@ -84,52 +84,6 @@ article li::marker {
   color: inherit;
 }
 
-/* Code */
-.mac-terminal {
-  padding-top: 2.5rem;
-  background: #16171d;
-  box-shadow: none;
-}
-
-:root[data-theme="dark"] .mac-terminal {
-  background: #121319;
-  outline: 1px solid #24262f;
-  outline-offset: -1px;
-}
-
-.mac-terminal::before {
-  top: 0.9rem;
-  width: 10px;
-  height: 10px;
-  box-shadow: 17px 0 #ffbd2e, 34px 0 #27c93f;
-}
-
-.mac-terminal::after {
-  display: none;
-}
-
-.mac-terminal code {
-  padding-top: 0.35rem;
-  color: #eceef6;
-  line-height: 1.65;
-}
-
-.mac-terminal .c {
-  color: #9095a6;
-}
-
-.mac-terminal .s {
-  color: #a9d8a5;
-}
-
-.mac-terminal .o {
-  color: #b3bbf2;
-}
-
-.copy-code {
-  top: 0.2rem;
-}
-
 /* Small print under a guide's intro */
 .article-container .post-note {
   color: var(--color-meta);

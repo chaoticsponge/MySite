@@ -37,7 +37,7 @@ flyctl deploy --remote-only
 
 ## Blog post design
 
-- Posts in `blog/` and `educational/` open with their blog list picture, use its colour, and end with one "read next" post. `assets/post.css` styles them and `scripts/post-design.js` draws the pictures and colours the code. Travel posts have their own look.
+- Posts in `blog/` and `educational/` open with their blog list picture, use its colour, and end with one "read next" post. `assets/post.css` styles them and `scripts/post-design.js` draws the pictures. Code blocks are shared with the project pages: `assets/articlestyle.css`, `assets/copycode.css` and `scripts/copy-code.js`. Travel posts have their own look.
 - `python3 scripts/publish.py` adds all of this to a new post. To choose the next post yourself, change the `href` on the page's `read-next` link and run it again.
 - For a box, use `<aside class="tip"><strong>Tip</strong><p>...</p></aside>`. Put warnings under the intro in one `<p class="post-note">`.
 - The packet filter in the Wireshark guide is `scripts/post-wireshark.js` and `assets/post-wireshark.css`.

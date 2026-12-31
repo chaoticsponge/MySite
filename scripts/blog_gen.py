@@ -23,8 +23,8 @@ DEFAULT_AUTHOR = "Emmanuel Rodriguez"
 WORDS_PER_MINUTE = 200
 # Folders whose posts use the shared design in assets/post.css
 DESIGN_FOLDERS = ("blog", "educational")
-POST_STYLE = '<link rel="stylesheet" href="/assets/post.css?v=20261231b" />'
-POST_SCRIPT = '<script src="/scripts/post-design.js?v=20261231" defer></script>'
+POST_STYLE = '<link rel="stylesheet" href="/assets/post.css?v=20261231c" />'
+POST_SCRIPT = '<script src="/scripts/post-design.js?v=20261231b" defer></script>'
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez\'s blog" href="/feed.xml" />'
 SECTION_LABELS = {
     "blog": "Tech",
@@ -328,12 +328,12 @@ def ensure_copy_code(html):
     if '/assets/copycode.css' not in html:
         html = re.sub(
             r'(<link rel="stylesheet" href="/assets/articlestyle\.css[^>]*>)',
-            r'\1\n  <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />',
+            r'\1\n  <link rel="stylesheet" href="/assets/copycode.css?v=20261231" />',
             html,
             count=1,
         )
     if '/scripts/copy-code.js' not in html:
-        script = '  <script src="/scripts/copy-code.js?v=20261230" defer></script>'
+        script = '  <script src="/scripts/copy-code.js?v=20261231" defer></script>'
         html = html.replace("</body>", f"{script}\n</body>", 1)
     return html
 

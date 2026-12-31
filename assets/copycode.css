@@ -21,7 +21,7 @@
 
 .copy-code {
   position: absolute;
-  top: 0;
+  top: 0.2rem;
   right: 0.5rem;
   display: grid;
   place-items: center;

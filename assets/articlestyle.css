@@ -94,52 +94,45 @@
   box-decoration-break: clone;
 }
 
-/* macOS dark terminal theme */
+/* Code blocks: a dark terminal window */
 .mac-terminal {
   position: relative;
-  background: #1e1e1e;
+  background: #16171d;
   color: #dcdcdc;
   border-radius: var(--radius);
   font-family: "SF Mono", Menlo, Consolas, monospace;
-  padding: 2rem 1.25rem 1.25rem 1.25rem;
-  box-shadow: var(--shadow-strong);
+  padding: 2.5rem 1.25rem 1.25rem;
   overflow-x: auto;
   margin: 2rem 0;
+}
+
+:root[data-theme="dark"] .mac-terminal {
+  background: #121319;
+  outline: 1px solid #24262f;
+  outline-offset: -1px;
 }
 
 /* Traffic light buttons */
 .mac-terminal::before {
   content: "";
   position: absolute;
-  top: 0.7rem;
+  top: 0.9rem;
   left: 1rem;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #ff5f56;
   box-shadow:
-    20px 0 #ffbd2e,
-    40px 0 #27c93f;
+    17px 0 #ffbd2e,
+    34px 0 #27c93f;
 }
 
-/* Terminal header line (subtle separator) */
-.mac-terminal::after {
-  content: "";
-  position: absolute;
-  top: 2rem;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-/* Code inside the terminal */
 .mac-terminal code {
-  padding-top: 1rem;
+  padding-top: 0.35rem;
   display: block;
-  color: #dcdcdc;
+  color: #eceef6;
   font-size: var(--font-size-meta);
-  line-height: 1.5;
+  line-height: 1.65;
   white-space: pre-wrap;
   word-break: break-word;
   overflow-x: visible;
@@ -148,13 +141,18 @@
   background-color: transparent;
 }
 
-/* Shell-like syntax colors */
+/* Code colours. copy-code.js adds .c, .s and .o to comments, text and operators. */
+.mac-terminal .c {
+  color: #9095a6;
+}
+.mac-terminal .s,
+.mac-terminal .cmd {
+  color: #a9d8a5;
+}
+.mac-terminal .o,
 .mac-terminal .dir,
 .mac-terminal .prompt {
-  color: #4fc1ff;
-}
-.mac-terminal .cmd {
-  color: #a0e08d;
+  color: #b3bbf2;
 }
 .mac-terminal .error {
   color: #ff5f56;
@@ -186,10 +184,9 @@
 @media (max-width: 860px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
   .mac-terminal {
     font-size: var(--font-size-meta);
-    padding: 1.8rem clamp(0.75rem, 4vw, 1.15rem) 1rem;
+    padding: 2.5rem clamp(0.75rem, 4vw, 1.15rem) 1rem;
   }
   .mac-terminal::before {
-    top: 0.6rem;
     left: 0.8rem;
     transform: scale(0.9);
   }

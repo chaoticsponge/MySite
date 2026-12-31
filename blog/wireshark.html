@@ -40,12 +40,12 @@
     <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
-  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261231" as="style">
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
-  <link rel="stylesheet" href="/assets/post.css?v=20261231b" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/copycode.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231c" />
   <link rel="stylesheet" href="/assets/post-wireshark.css?v=20261231" />
 
   <script type="application/ld+json">
@@ -241,7 +241,7 @@ ftp
 # Show ARP broadcast messages
 arp
 
-# Show only TCP SYN packets
+# Show TCP SYN and SYN-ACK packets
 tcp.flags.syn == 1
 
 # Search for text inside packets
@@ -278,8 +278,8 @@ net 192.168.1.0/24
 
         <h3>Color Coding (Default)</h3>
         <ul>
-          <li><span class="color-key" style="--key-color: green">Green:</span> TCP traffic</li>
-          <li><span class="color-key" style="--key-color: blue">Blue:</span> DNS/UDP traffic</li>
+          <li><span class="color-key" style="--key-color: #e7e6ff">Light purple:</span> TCP traffic</li>
+          <li><span class="color-key" style="--key-color: #daeeff">Light blue:</span> DNS/UDP traffic</li>
           <li><span class="color-key" style="--key-color: black">Black:</span> Problematic TCP packets (e.g., retransmissions)</li>
         </ul>
 
@@ -329,8 +329,8 @@ File → Export Specified Packets
     <script src="/scripts/article-reader.js" defer></script>
         <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/wireshark" defer></script>
 
-  <script src="/scripts/copy-code.js?v=20261230" defer></script>
-  <script src="/scripts/post-design.js?v=20261231" defer></script>
+  <script src="/scripts/copy-code.js?v=20261231" defer></script>
+  <script src="/scripts/post-design.js?v=20261231b" defer></script>
   <script src="/scripts/post-wireshark.js?v=20261231" defer></script>
 </body>
 

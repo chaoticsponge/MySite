@@ -43,12 +43,12 @@
   <link rel="preload" href="/assets/fonts/Montserrat-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
-  <link rel="preload" href="/assets/articlestyle.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/articlestyle.css?v=20261231" as="style">
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
-  <link rel="stylesheet" href="/assets/post.css?v=20261231b" />
+  <link rel="stylesheet" href="/assets/articlestyle.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/copycode.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231c" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -154,7 +154,7 @@
         </header>
 <p>This guide turns a Raspberry Pi into a music server for your whole family. Jellyfin plays the music. Lidarr keeps track of the albums you want, and slskd and Soularr go and look for them.</p>
 <p>You can stop after step 5 if you only want to stream music you already have. Steps 6 to 8 add the automatic part.</p>
-<p class="post-note">Only download and share music you have the right to. slskd connects to Soulseek, a file sharing network, and much of what is on it is copyrighted. The tools don’t check that for you. Never run <code>docker compose down -v</code> on a server you care about. It can delete stored data.</p>
+<p class="post-note">Only download and share music you have the right to. slskd connects to Soulseek, a file sharing network, and much of what is on it is copyrighted. The tools don’t check that for you.</p>
 <h2>What each part does</h2>
 <ul>
 <li><strong>Jellyfin</strong> streams your library to phones, computers and speakers.</li>
@@ -474,6 +474,7 @@ df -h
 docker compose pull --ignore-buildable
 docker compose up -d
 </code></pre>
+<p>Never run <code>docker compose down -v</code> on a server you care about. It can delete stored data.</p>
 <h2>If something goes wrong</h2>
 <h3>An album never downloads</h3>
 <p>Check that the album is monitored in Lidarr and that slskd says it’s connected to Soulseek. Then read the logs:</p>
@@ -513,9 +514,9 @@ docker compose logs --since=20m lidarr slskd soularr
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
   <script src="/scripts/article-reader.js" defer></script>
-  <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/copy-code.js?v=20261231" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/educational/jellyfin-music-server" defer></script>
-  <script src="/scripts/post-design.js?v=20261231" defer></script>
+  <script src="/scripts/post-design.js?v=20261231b" defer></script>
 </body>
 
 </html>
