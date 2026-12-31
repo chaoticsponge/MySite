@@ -35,6 +35,12 @@ flyctl deploy --remote-only
 - Without one, the post gets the default drawing for its folder. Run `python3 scripts/publish.py` after adding a picture.
 - `scripts/blog-pictures.js` draws them and `assets/blogpage.css` styles the rows. When you change either file, bump its `?v=` date in `blogpage.html`.
 
+## About page walk
+
+- `scripts/about-world.js` draws the block world on `aboutme.html` and `assets/about.css` styles the text. Each `section.stop` in the page is one place on the walk, in the same order as `STOPS` and `PLACES` in the script.
+- To add a stop, add a section to the page, a line to `STOPS` and a function to `PLACES`. To change only the words, edit the page.
+- When you change either file, bump its `?v=` date in `aboutme.html`.
+
 ## Project case studies
 
 - Pages live in `projects/` and use `assets/articlestyle.css` plus `assets/casestudy.css`. Each one has its own demo script, `scripts/case-*.js`. The AI Minecraft Bot page has no demo box: its house builds beside the text as the page scrolls (`assets/case-minecraft.css`).

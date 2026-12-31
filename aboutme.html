@@ -46,11 +46,11 @@
   <link rel="preload" href="/assets/fonts/PlayfairDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/globalstyles.css?v=20261229" as="style">
   <link rel="preload" href="/assets/style.css?v=20261229" as="style">
-  <link rel="preload" href="/assets/about.css?v=20261229" as="style">
+  <link rel="preload" href="/assets/about.css?v=20261231" as="style">
   <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/style.css?v=20261229" />
-  <link rel="stylesheet" href="/assets/about.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/about.css?v=20261231" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -123,211 +123,83 @@
   </button>
 
   <!-- Main Content -->
-  <main class="article-container about-page">
-    <header class="about-intro">
-      <h1>About Me</h1>
-      <p class="about-lede">
-        I'm a fresh graduate with experience in vulnerability assessments, penetration testing, IT support
-        (Windows/MacOS/Linux), and audio-visual systems. I'm familiar with Apache, Cloudflare, D1 storage, Workers, and
-        Docker. I
-        enjoy learning new things and taking on challenges that push me out of my comfort zone.
-      </p>
-    </header>
-
-    <section class="about-section" id="focus" aria-labelledby="focus-title">
-      <div class="section-heading">
-        <p class="section-kicker">What I do</p>
-        <h2 id="focus-title">Areas of focus</h2>
-      </div>
-      <div class="services-grid">
-
-        <div class="service-card">
-          <img src="./icons/vapt.svg" class="service-icon" alt="security icon" width="30">
-          <div class="service-content">
-            <h3>VA/PT</h3>
-            <p>Vulnerability assessments and penetration testing</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <img src="./icons/soc.svg" class="service-icon" alt="SOC icon">
-          <div class="service-content">
-            <h3>SOC Analyst</h3>
-            <p>Monitoring and analyzing security events and incidents</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <img src="./icons/network.svg" class="service-icon" alt="networking icon" width="30">
-          <div class="service-content">
-            <h3>Network Analyst</h3>
-            <p>Setup and Monitoring of network systems</p>
-          </div>
-        </div>
-
-        <div class="service-card">
-          <img src="./icons/support.svg" class="service-icon" alt="Tech Support icon">
-          <div class="service-content">
-            <h3>Tech Support</h3>
-            <p>Providing technical assistance and support</p>
-          </div>
-        </div>
-
+  <canvas class="world" aria-hidden="true"></canvas>
+  <main class="walk">
+    <section class="stop" id="start" data-name="Start">
+      <div class="stop-text">
+        <h1>About Me</h1>
+        <p>I'm a fresh graduate with experience in vulnerability assessments, penetration testing, IT support (Windows/MacOS/Linux), and audio-visual systems. I'm familiar with Apache, Cloudflare, D1 storage, Workers, and Docker. I enjoy learning new things and taking on challenges that push me out of my comfort zone.</p>
       </div>
     </section>
 
-    <section class="about-section" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading">
-        <h2 class="section-kicker" id="experience-title">Past roles</h2>
-      </div>
-      <div class="experience-list">
-        <div class="timeline-entry" data-year="2025">
-          <details class="timeline-content">
-            <summary><span><strong>VA/PT Consulting Services</strong><small>Paramount Assure ·
-                  Dubai</small></span><time>2025</time></summary>
-            <p>Allowed me to apply VA/PT knowledge in
-              real-world scenarios and write official documentation and reports.</p>
-          </details>
-        </div>
-
-        <div class="timeline-entry" data-year="2024">
-          <details class="timeline-content">
-            <summary><span><strong>AV/IT Engineer</strong><small>Vega Global · Malaysia</small></span><time>2024</time>
-            </summary>
-            <p> Led AI and Copliot demos for clients and in research and implementation of digital signage
-              solutions. The day-to-day AV/IT tasks included troubleshooting technical issues, setting up equipment for
-              events, and providing user support.</p>
-          </details>
-        </div>
-
-        <div class="timeline-entry" data-year="2023">
-          <details class="timeline-content">
-            <summary><span><strong>Design Lead</strong><small>Sunway Blockchain Club</small></span><time>2023</time>
-            </summary>
-            <p>I got to learn a lot of everything like mentoring, public speaking, networking, coding on the blockchain,
-              how cryptocurrencies work and so much more. It also took me to Token2049 SG, met
-              a
-              <strong>TON</strong> of amazing people and a lot more.
-            </p>
-          </details>
-        </div>
-
-        <div class="timeline-entry" data-year="2023">
-          <details class="timeline-content">
-            <summary><span><strong>IT Director</strong><small>TedXSunwayUniversity</small></span><time>2023</time>
-            </summary>
-            <p>Took care of the website, hosting, email domains etc. and A/V setup for events. Allowed me to use my
-              project skills in a real-world setting and gain valuable experience in managing technical aspects of
-              events.
-            </p>
-          </details>
-        </div>
-
-        <div class="timeline-entry" data-year="2023">
-          <details class="timeline-content">
-            <summary><span><strong>Secretary</strong><small>Sunway Social Innovators
-                  Club</small></span><time>2023</time></summary>
-            <p>Coordinated club meetings, outreach, emails and communications; worked closely with executive members to
-              plan social impact initiatives and the day-to-day tasks.</p>
-          </details>
-        </div>
-
-        <div class="timeline-entry" data-year="2023">
-          <details class="timeline-content">
-            <summary><span><strong>IT Director</strong><small>Sunway Mathematics Club</small></span><time>2023</time>
-            </summary>
-            <p>Handled technical logistics and setup for mathematics-related events and competitions.</p>
-          </details>
-        </div>
-        <div class="timeline-entry" data-year="2021">
-          <details class="timeline-content">
-            <summary><span><strong>Student Cohort Representative</strong></span><time>2021</time></summary>
-            <p>Acted as a bridge between student body and University management. Addressed Student concerns and queries.
-            </p>
-          </details>
-        </div>
+    <section class="stop" id="education" data-name="2021, university">
+      <div class="stop-text">
+        <h2>2021</h2>
+        <h3>BSc. IT (Hons) Cybersecurity</h3>
+        <p class="stop-place">Sunway &amp; Lancaster University</p>
+        <p>A fancy way of saying I learned a lot about protecting computers and networks from attacks. It gave me a solid foundation in cybersecurity principles and practices.</p>
+        <h3>Student Cohort Representative</h3>
+        <p>Acted as a bridge between the student body and university management, and addressed student concerns and queries.</p>
       </div>
     </section>
 
-    <section class="about-section" id="education" aria-labelledby="education-title">
-      <div class="section-heading">
-        <h2 class="section-kicker" id="education-title">Academic background</h2>
+    <section class="stop" id="experience" data-name="2023, clubs">
+      <div class="stop-text">
+        <h2>2023</h2>
+        <h3>IT Director</h3>
+        <p class="stop-place">TedXSunwayUniversity</p>
+        <p>Took care of the website, hosting, email domains and A/V setup for events.</p>
+        <h3>Secretary</h3>
+        <p class="stop-place">Sunway Social Innovators Club</p>
+        <p>Coordinated meetings, outreach and communications, and helped plan social impact initiatives.</p>
+        <h3>IT Director</h3>
+        <p class="stop-place">Sunway Mathematics Club</p>
+        <p>Handled technical logistics and setup for events and competitions.</p>
+        <p class="stop-more">Also: organizer of the Make It Challenge 2024 hackathon and the 'Noobathon' hackathon training, ImagineHack participant, volunteer at IOV2055 and an e-waste recycling center, cultural exchange host, convocation guest ambassador, open day ambassador and student council nominee.</p>
       </div>
-      <details class="education-card" open>
-        <summary><span><strong>Sunway &amp; Lancaster University</strong><small>BSc. IT (Hons)
-              Cybersecurity</small></span><time>2021</time></summary>
-        <p>Bachelors in BSc. IT (Hons) Cybersecurity which is a fancy way of saying I learned a lot about protecting
-          computers and networks from attacks. It was a great experience that gave me a solid foundation in
-          cybersecurity principles and practices.</p>
-      </details>
     </section>
 
-    <section class="about-section" id="activities" aria-labelledby="activities-title">
-      <div class="section-heading">
-        <h2 class="section-kicker" id="activities-title">Beyond work</h2>
+    <section class="stop" id="blockchain" data-name="2023, Singapore">
+      <div class="stop-text">
+        <h2>2023</h2>
+        <h3>Design Lead</h3>
+        <p class="stop-place">Sunway Blockchain Club</p>
+        <p>I got to learn a lot of everything like mentoring, public speaking, networking, coding on the blockchain, how cryptocurrencies work and so much more.</p>
+        <p>It also took me to Token2049 in Singapore, where I met a <strong>TON</strong> of amazing people. We were a Malaysia Blockchain Week partner too.</p>
       </div>
-      <details class="activity-disclosure" open>
-        <summary><span><strong>Community, events &amp; leadership</strong><small>11 activities</small></span></summary>
-        <div class="volunteering">
-          <p>Token2049 Participant</p>
-          <p>ImagineHack Participant</p>
-          <p>Malaysia Blockchain Week Partner</p>
-          <p>E-Waste Recycling Center Volunteer</p>
-          <p>Make It Challenge 2024 Hackathon Organizer</p>
-          <p>IOV2055 Volunteer</p>
-          <p>'Noobathon' hackathon training Organizer</p>
-          <p>Sunway University Cultural Exchange Host</p>
-          <p>SU Convocation Guest Ambassador</p>
-          <p>SU Open Day Ambassador</p>
-          <p>SU Student Council Nominee</p>
-        </div>
-      </details>
     </section>
 
-    <section class="about-section" id="skills" aria-labelledby="skills-title">
-      <div class="section-heading">
-        <h2 class="section-kicker" id="skills-title">Toolkit/Skill</h2>
+    <section class="stop" id="vega" data-name="2024, Malaysia">
+      <div class="stop-text">
+        <h2>2024</h2>
+        <h3>AV/IT Engineer</h3>
+        <p class="stop-place">Vega Global, Malaysia</p>
+        <p>Led AI and Copilot demos for clients, and researched and implemented digital signage solutions. Day to day I troubleshot technical issues, set up equipment for events and supported users.</p>
       </div>
-      <details class="skills-disclosure" open>
-        <summary><span><strong>Technical &amp; professional toolkit</strong><small>33 skills</small></span></summary>
-        <div class="skills-container">
-          <span class="skill-tag">Wireshark</span>
-          <span class="skill-tag">Nessus Software</span>
-          <span class="skill-tag">Cisco Packet Tracer</span>
-          <span class="skill-tag">Cisco Technologies</span>
-          <span class="skill-tag">Leadership & Mentoring</span>
-          <span class="skill-tag">Project Coordination</span>
-          <span class="skill-tag">Ethical Hacking</span>
-          <span class="skill-tag">Microsoft Office 365</span>
-          <span class="skill-tag">Git Version Control System</span>
-          <span class="skill-tag">Hardware Maintenance</span>
-          <span class="skill-tag">Critical Thinking</span>
-          <span class="skill-tag">Cross-Team Communication</span>
-          <span class="skill-tag">Threat Analysis</span>
-          <span class="skill-tag">SOP Creation</span>
-          <span class="skill-tag">Technical Documentation</span>
-          <span class="skill-tag">Metasploit</span>
-          <span class="skill-tag">SNORT</span>
-          <span class="skill-tag">Apache</span>
-          <span class="skill-tag">Problem Solving</span>
-          <span class="skill-tag">VPN</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Cloudflare</span>
-          <span class="skill-tag">Report Writing</span>
-          <span class="skill-tag">NMap Software</span>
-          <span class="skill-tag">Burp Suite</span>
-          <span class="skill-tag">Bash Scripting</span>
-          <span class="skill-tag">Python Programming</span>
-          <span class="skill-tag">Command-Line Interface</span>
-          <span class="skill-tag">Linux Server Administration</span>
-          <span class="skill-tag">Kali Linux</span>
-          <span class="skill-tag">Handling Customer Feedback</span>
-          <span class="skill-tag">Team Building</span>
-          <span class="skill-tag">Team Work</span>
-        </div>
-      </details>
+    </section>
+
+    <section class="stop" id="paramount" data-name="2025, Dubai">
+      <div class="stop-text">
+        <h2>2025</h2>
+        <h3>VA/PT Consulting Services</h3>
+        <p class="stop-place">Paramount Assure, Dubai</p>
+        <p>Allowed me to apply VA/PT knowledge in real-world scenarios and write official documentation and reports.</p>
+      </div>
+    </section>
+
+    <section class="stop" id="skills" data-name="Now">
+      <div class="stop-text">
+        <h2>Now</h2>
+        <p>I focus on vulnerability assessments and penetration testing, security monitoring, networks and tech support.</p>
+        <h3>What I work with</h3>
+        <p>Wireshark, Nessus, Metasploit, Burp Suite, Nmap, SNORT and Kali Linux. Linux servers, Bash, Python, Git, Apache, Cloudflare, VPNs and Cisco gear.</p>
+        <h3>And with people</h3>
+        <p>Mentoring, project coordination, report writing, documentation and SOPs.</p>
+        <p class="stop-links"><a href="/projects">See my projects</a> <a href="https://linkedin.com/in/emmrod19">LinkedIn</a></p>
+      </div>
     </section>
   </main>
+  <nav class="stops" aria-label="Stops"></nav>
   <!-- Font fade-in -->
   <script>
     document.fonts.ready.then(() => {
@@ -335,16 +207,10 @@
     });
   </script>
 
-  <div class="leaf-fall" aria-hidden="true">
-    <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
-    <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
-    <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
-    <span class="leaf"></span><span class="leaf"></span><span class="leaf"></span>
-  </div>
-
   <script src="/scripts/theme-toggle.js" defer></script>
   <script src="/scripts/mobile-nav.js" defer></script>
   <script src="/scripts/command-palette.js" defer></script>
+  <script src="/scripts/about-world.js?v=20261231" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/aboutme" defer></script>
 
 </body>
