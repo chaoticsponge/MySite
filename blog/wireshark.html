@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 143 151 207">
 
 <head>
   <meta charset="UTF-8" />
@@ -45,6 +45,8 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
+  <link rel="stylesheet" href="/assets/post-wireshark.css?v=20261231" />
 
   <script type="application/ld+json">
 {
@@ -142,6 +144,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/wireshark.svg" data-seed="3" style="--ground: 143 151 207">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -152,6 +155,7 @@
 
         <h1>Wireshark Beginner’s Guide</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published November 11, 2025</p>
+        </header>
         <p>
           Wireshark is a free, open-source network protocol analyzer used to capture and inspect network traffic in real
           time. It helps you visualize how computers communicate over a network, an essential skill for learning,
@@ -168,9 +172,7 @@ brew install wireshark
 # Windows
 # Download from https://www.wireshark.org/download.html
 </code></pre>
-        <p>
-          During installation, allow Wireshark to capture packets without root/admin rights (optional but useful).
-        </p>
+        <aside class="tip"><strong>Tip</strong><p>During installation, allow Wireshark to capture packets without root/admin rights (optional but useful).</p></aside>
 
         <h2>2. Key Terms</h2>
         <ul>
@@ -194,6 +196,28 @@ brew install wireshark
           Filters let you focus on specific protocols or traffic types.
           They can be typed in the top filter bar.
         </p>
+        <section class="post-demo packets" aria-label="Try a display filter">
+          <div class="packet-bar">
+            <input id="packet-filter" type="text" value="http" placeholder="Apply a display filter" aria-label="Display filter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <output id="packet-count" for="packet-filter"></output>
+          </div>
+          <div class="packet-picks">
+            <button type="button" aria-pressed="false">ip.addr == 192.168.1.5</button>
+            <button type="button" aria-pressed="false">tcp.port == 80</button>
+            <button type="button" aria-pressed="false">http</button>
+            <button type="button" aria-pressed="false">dns</button>
+            <button type="button" aria-pressed="false">ftp</button>
+            <button type="button" aria-pressed="false">arp</button>
+            <button type="button" aria-pressed="false">tcp.flags.syn == 1</button>
+            <button type="button" aria-pressed="false">frame contains "password"</button>
+          </div>
+          <div class="packet-list" tabindex="0" role="region" aria-label="Packets">
+            <table>
+              <thead><tr><th>No.</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Info</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
         <pre class="mac-terminal"><code># Common filters
 
 # Show packets to/from this IP
@@ -273,8 +297,8 @@ File → Export Specified Packets
             or “Protocol”).</li>
           <li>Enable “Name Resolution” to display hostnames instead of IPs.</li>
           <li>Use “Statistics → Protocol Hierarchy” to view protocol breakdowns.</li>
-          <li>Use “Follow → TCP Stream” to reconstruct conversations (useful for HTTP logins, messages, etc.).</li>
         </ul>
+        <aside class="tip"><strong>Tip</strong><p>Use “Follow → TCP Stream” to reconstruct conversations (useful for HTTP logins, messages, etc.).</p></aside>
 
         <h2>TL;DR</h2>
         <p>
@@ -285,8 +309,11 @@ File → Export Specified Packets
         </p>
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/git4dummies">How to use Git</a></p>
+      <a class="read-next" href="/blog/shodan-beginner-guide" data-picture="/assets/blog/shodan-beginner-guide.svg" data-seed="12" style="--ground: 141 187 214">
+        <span class="label">Read next</span>
+        <span class="title">Shodan Beginner Guide: Auditing Exposed Services in Your Own Lab</span>
+        <span class="label">7 min read</span>
+      </a>
 
     </main>
   </div>
@@ -303,6 +330,8 @@ File → Export Specified Packets
         <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/wireshark" defer></script>
 
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
+  <script src="/scripts/post-wireshark.js?v=20261231" defer></script>
 </body>
 
 </html>

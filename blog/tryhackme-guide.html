@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 211 148 171">
 
 <head>
   <meta charset="UTF-8" />
@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <meta name="description"
     content="Learn cybersecurity hands-on with TryHackMe! A beginner-friendly 8-week roadmap for fresh grads, from guided labs to building a real portfolio recruiters notice." />
@@ -143,6 +144,7 @@
   <!-- Main Article Content -->
   <main class="article-container">
     <article>
+        <header class="post-head" data-picture="/assets/blog/tryhackme-guide.svg" data-seed="4" style="--ground: 211 148 171">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -153,6 +155,7 @@
 
       <h1>How I Used TryHackMe to Learn Cybersecurity</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published November 11, 2025</p>
+        </header>
 
       <p><em>TL;DR:</em> TryHackMe is the single best place I found to turn curiosity into hands-on cybersecurity
         skills. This guide shows a beginner-friendly path, how to get the most from rooms, an example walkthrough
@@ -257,9 +260,14 @@ TL;DR: [1–2 sentence summary of the vulnerability and how you exploited it]
         that you can learn by doing. TryHackMe gives you the environment to prove that; your job is to record and
         present the evidence.</p>
     </article>
-    <br>
-    <p>Also read: <a href="/blog/dvwa">What is DVWA and why you should do it</a></p>
-  </main>
+
+      <a class="read-next" href="/blog/dvwa" data-picture="/assets/blog/dvwa.svg" data-seed="7" style="--ground: 232 184 74">
+        <span class="label">Read next</span>
+        <span class="title">DVWA Beginner Guide: What I Learned from Web Security Practice</span>
+        <span class="label">3 min read</span>
+      </a>
+
+    </main>
 
   <script>
     document.fonts.ready.then(() => {
@@ -273,6 +281,7 @@ TL;DR: [1–2 sentence summary of the vulnerability and how you exploited it]
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/tryhackme-guide" defer></script>
 
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

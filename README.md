@@ -35,6 +35,14 @@ flyctl deploy --remote-only
 - Without one, the post gets the default drawing for its folder. Run `python3 scripts/publish.py` after adding a picture.
 - `scripts/blog-pictures.js` draws them and `assets/blogpage.css` styles the rows. When you change either file, bump its `?v=` date in `blogpage.html`.
 
+## Blog post design
+
+- Posts in `blog/` and `educational/` open with their blog list picture, use its colour, and end with one "read next" post. `assets/post.css` styles them and `scripts/post-design.js` draws the pictures and colours the code. Travel posts have their own look.
+- `python3 scripts/publish.py` adds all of this to a new post. To choose the next post yourself, change the `href` on the page's `read-next` link and run it again.
+- For a box, use `<aside class="tip"><strong>Tip</strong><p>...</p></aside>`. The label can also be Note or Warning.
+- The packet filter in the Wireshark guide is `scripts/post-wireshark.js` and `assets/post-wireshark.css`.
+- When you change any of these files, bump its `?v=` date in the posts and at the top of `scripts/blog_gen.py`.
+
 ## About page walk
 
 - `scripts/about-world.js` draws the block world on `aboutme.html` and `assets/about.css` styles the text. Each `section.stop` in the page is one place on the walk, in the same order as `STOPS` and `PLACES` in the script.

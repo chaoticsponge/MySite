@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 211 148 171">
 
 <head>
   <meta charset="UTF-8" />
@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -139,6 +140,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/jellyfin-music-server.svg" data-seed="18" style="--ground: 211 148 171">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -149,11 +151,10 @@
 
 <h1>How to Set Up a Jellyfin Music Server on a Raspberry Pi</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published December 30, 2026 • Updated December 30, 2026</p>
+        </header>
 <p>This guide turns a Raspberry Pi into a music server for your whole family. Jellyfin plays the music. Lidarr keeps track of the albums you want, and slskd and Soularr go and look for them.</p>
 <p>You can stop after step 5 if you only want to stream music you already have. Steps 6 to 8 add the automatic part.</p>
-<blockquote>
-<p><strong>Only download and share music you have the right to.</strong> slskd connects to Soulseek, a file sharing network, and much of what is on it is copyrighted. The tools don’t check that for you.</p>
-</blockquote>
+<aside class="tip"><strong>Warning</strong><p><strong>Only download and share music you have the right to.</strong> slskd connects to Soulseek, a file sharing network, and much of what is on it is copyrighted. The tools don’t check that for you.</p></aside>
 <h2>What each part does</h2>
 <ul>
 <li><strong>Jellyfin</strong> streams your library to phones, computers and speakers.</li>
@@ -191,9 +192,7 @@ sudo chown -R "$(id -u):$(id -g)" "$MUSIC_DIR"
 mkdir -p ~/music-server/config/{jellyfin,jellyfin-cache,lidarr,slskd,soularr}
 df -h "$MUSIC_DIR"
 </code></pre>
-<blockquote>
-<p>Check the last line shows your drive and not the SD card. If the drive isn’t mounted, the music fills up the SD card instead.</p>
-</blockquote>
+<aside class="tip"><strong>Tip</strong><p>Check the last line shows your drive and not the SD card. If the drive isn’t mounted, the music fills up the SD card instead.</p></aside>
 <h2>3. Save your settings</h2>
 <p>This writes one private settings file. The passwords and keys are random, so there is nothing to think up. Run it in the same window as step 2.</p>
 <p class="code-place">On the Pi</p>
@@ -427,9 +426,7 @@ sudo ufw allow 80/tcp
 sudo ufw allow 443/tcp
 sudo ufw enable
 </code></pre>
-<blockquote>
-<p><strong>Only want it at home?</strong> Skip this step. In <code>compose.yaml</code>, change Jellyfin’s port to <code>"8096:8096"</code>, run <code>docker compose up -d jellyfin</code>, and open port 8096 at the Pi’s address on your Wi-Fi.</p>
-</blockquote>
+<aside class="tip"><strong>Tip</strong><p><strong>Only want it at home?</strong> Skip this step. In <code>compose.yaml</code>, change Jellyfin’s port to <code>"8096:8096"</code>, run <code>docker compose up -d jellyfin</code>, and open port 8096 at the Pi’s address on your Wi-Fi.</p></aside>
 <h2>10. Add your family</h2>
 <p>In Jellyfin, go to <strong>Dashboard</strong>, then <strong>Users</strong>, and make one account per person. Everyone keeps their own favourites, playlists and history. For each account:</p>
 <ul>
@@ -477,9 +474,7 @@ df -h
 docker compose pull --ignore-buildable
 docker compose up -d
 </code></pre>
-<blockquote>
-<p>Never run <code>docker compose down -v</code> on a server you care about. It can delete stored data.</p>
-</blockquote>
+<aside class="tip"><strong>Warning</strong><p>Never run <code>docker compose down -v</code> on a server you care about. It can delete stored data.</p></aside>
 <h2>If something goes wrong</h2>
 <h3>An album never downloads</h3>
 <p>Check that the album is monitored in Lidarr and that slskd says it’s connected to Soulseek. Then read the logs:</p>
@@ -501,8 +496,12 @@ docker compose logs --since=20m lidarr slskd soularr
 </code></pre>
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide">Self-hosted Raspberry Pi cloud with Nextcloud and Ente Photos</a> and <a href="/projects/musicmeta">MusicMeta, the tool I built to clean up my music</a></p>
+      <a class="read-next" href="/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide" data-picture="/assets/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide.svg" data-seed="17" style="--ground: 143 151 207">
+        <span class="label">Read next</span>
+        <span class="title">Self-Hosted Raspberry Pi Cloud: Nextcloud + Ente Photos Setup Guide</span>
+        <span class="label">16 min read</span>
+      </a>
+
     </main>
   </div>
 
@@ -517,6 +516,7 @@ docker compose logs --since=20m lidarr slskd soularr
   <script src="/scripts/article-reader.js" defer></script>
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/educational/jellyfin-music-server" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

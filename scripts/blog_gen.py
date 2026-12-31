@@ -21,6 +21,10 @@ BLOG_SOURCES = [
 
 DEFAULT_AUTHOR = "Emmanuel Rodriguez"
 WORDS_PER_MINUTE = 200
+# Folders whose posts use the shared design in assets/post.css
+DESIGN_FOLDERS = ("blog", "educational")
+POST_STYLE = '<link rel="stylesheet" href="/assets/post.css?v=20261231" />'
+POST_SCRIPT = '<script src="/scripts/post-design.js?v=20261231" defer></script>'
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez\'s blog" href="/feed.xml" />'
 SECTION_LABELS = {
     "blog": "Tech",
@@ -656,6 +660,103 @@ def update_article_pages():
             update_article_page(folder / file)
 
 # -------------------------------
+# POST DESIGN
+# -------------------------------
+def list_posts():
+    """Read every post from blogpage.html, with the colour the blog list gives it."""
+    script = (BASE_DIR / "scripts" / "blog-pictures.js").read_text(encoding="utf-8")
+    grounds = re.search(r"GROUNDS = \[(.*?)\];", script, re.DOTALL).group(1)
+    grounds = [" ".join(rgb) for rgb in re.findall(r"\[(\d+), (\d+), (\d+)\]", grounds)]
+    found = re.findall(
+        r'<li data-topics="([^"]*)" data-picture="([^"]*)">\s*<a href="([^"]*)".*?'
+        r'<span class="post-title">(.*?)</span>\s*<span class="post-meta">(.*?)</span>',
+        BLOG_PAGE.read_text(encoding="utf-8"),
+        re.DOTALL,
+    )
+    posts = {}
+    for i, (topics, picture, href, title, meta) in enumerate(found):
+        seed = len(found) - i  # counted from the oldest post, as blog-pictures.js does
+        posts[href] = {
+            "href": href,
+            "topics": topics.split(),
+            "title": title,
+            "time": meta.split(" · ")[-1] if " · " in meta else "",
+            "design": (
+                f'data-picture="{picture}" data-seed="{seed}" '
+                f'style="--ground: {grounds[seed % len(grounds)]}"'
+            ),
+        }
+    return posts
+
+
+def choose_next(post, posts):
+    """Pick the newest other post that shares the most topics."""
+    others = [other for other in posts.values() if other["href"] != post["href"]]
+    return max(others, key=lambda other: len(set(other["topics"]) & set(post["topics"])))["href"]
+
+
+def build_read_next(post):
+    """The "read next" row, with the post's picture, title and reading time."""
+    time = f'\n        <span class="label">{post["time"]}</span>' if post["time"] else ""
+    return (
+        f'<a class="read-next" href="{post["href"]}" {post["design"]}>\n'
+        '        <span class="label">Read next</span>\n'
+        f'        <span class="title">{post["title"]}</span>{time}\n'
+        '      </a>'
+    )
+
+
+def update_post_design():
+    """Give posts their picture, colour and "read next". Travel posts have their own look."""
+    posts = list_posts()
+    for href, post in posts.items():
+        path = resolve_href_to_file(href)
+        if not path or path.parent.name not in DESIGN_FOLDERS:
+            continue
+        html = original = path.read_text(encoding="utf-8")
+
+        if "/assets/post.css" not in html:
+            html = re.sub(
+                r'(<link rel="stylesheet" href="/assets/(?:copycode|articlestyle)\.css[^>]*>)(?!\s*<link rel="stylesheet")',
+                lambda match: f"{match.group(1)}\n  {POST_STYLE}",
+                html,
+                count=1,
+            )
+        if "/scripts/post-design.js" not in html:
+            html = html.replace("</body>", f"  {POST_SCRIPT}\n</body>", 1)
+
+        # The page takes its colour from <html>, the opening picture from the header
+        ground = re.search(r'style="[^"]*"', post["design"]).group(0)
+        html = re.sub(r'<html lang="en"[^>]*>', f'<html lang="en" {ground}>', html, count=1)
+        header = f'<header class="post-head" {post["design"]}>'
+        if '<header class="post-head"' in html:
+            html = re.sub(r'<header class="post-head"[^>]*>', header, html, count=1)
+        else:
+            html = re.sub(
+                r'[ \t]*(<nav class="article-breadcrumbs".*?<p class="article-meta">.*?</p>)',
+                lambda match: f"        {header}\n        {match.group(1)}\n        </header>",
+                html,
+                count=1,
+                flags=re.DOTALL,
+            )
+
+        # Keep the post chosen in the page; pick one only when there is none
+        current = re.search(r'<a class="read-next" href="([^"]+)".*?</a>', html, re.DOTALL)
+        chosen = current.group(1) if current else ""
+        if chosen not in posts:
+            chosen = choose_next(post, posts)
+        row = build_read_next(posts[chosen])
+        if current:
+            html = html.replace(current.group(0), row, 1)
+        else:
+            html = html.replace("</article>", f"</article>\n\n      {row}", 1)
+
+        if html != original:
+            path.write_text(html, encoding="utf-8")
+            print(f"[{href}] - design updated")
+
+# -------------------------------
 if __name__ == "__main__":
     update_article_pages()
     update_blogpage()
+    update_post_design()

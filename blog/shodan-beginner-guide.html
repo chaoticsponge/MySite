@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 141 187 214">
 
 <head>
   <meta charset="UTF-8" />
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <meta name="description"
     content="A practical introduction to Shodan for defensive learning. Learn how to search for exposed services, inspect your own public IP, identify IP cameras, and verify whether authentication is enabled." />
@@ -175,6 +176,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/shodan-beginner-guide.svg" data-seed="12" style="--ground: 141 187 214">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -187,13 +189,7 @@
 
 
         <p class="article-meta">By Emmanuel Rodriguez • Published April 11, 2026 • Updated April 11, 2026</p>
-
-        <figure class="article-hero">
-          <img src="https://res.cloudinary.com/dxyqbu0em/image/upload/v1775853960/OIP-4272080884_mqbjx6.jpg"
-            alt="Shodan-themed featured image for this beginner guide." fetchpriority="high" width="474" height="142" />
-          <figcaption>A defensive beginner guide to reviewing your own internet-facing services with Shodan.
-          </figcaption>
-        </figure>
+        </header>
 
         <p>
           Shodan is a search engine for internet-facing devices and services. Unlike a traditional search engine,
@@ -481,8 +477,11 @@ rtsp://YOUR_PUBLIC_IP:554/cam/realmonitor?channel=1&amp;subtype=0
         </p>
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/tryhackme-guide"> How to learn cybersecurity with TryHackMe</a></p>
+      <a class="read-next" href="/blog/tryhackme-guide" data-picture="/assets/blog/tryhackme-guide.svg" data-seed="4" style="--ground: 211 148 171">
+        <span class="label">Read next</span>
+        <span class="title">How I Used TryHackMe to Learn Cybersecurity</span>
+        <span class="label">4 min read</span>
+      </a>
 
     </main>
   </div>
@@ -498,6 +497,7 @@ rtsp://YOUR_PUBLIC_IP:554/cam/realmonitor?channel=1&amp;subtype=0
   <script src="/scripts/article-reader.js" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/shodan-beginner-guide" defer></script>
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

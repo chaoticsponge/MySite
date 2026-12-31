@@ -1,0 +1,263 @@
+/* Design of the tech and explainer posts, on top of articlestyle.css.
+   --ground is the post's colour on the blog list. blog_gen.py writes it on each
+   post's header and "read next", and /scripts/post-design.js draws the pictures. */
+:root {
+  --ground: 143 151 207;
+  --accent: color-mix(in oklab, rgb(var(--ground)), #000 34%);
+  --tint: color-mix(in srgb, rgb(var(--ground)) 17%, #fff);
+  --mark: color-mix(in srgb, rgb(var(--ground)) 45%, #fff);
+}
+:root[data-theme="dark"] {
+  --accent: color-mix(in oklab, rgb(var(--ground)), #fff 25%);
+  --tint: color-mix(in srgb, rgb(var(--ground)) 13%, #0a0a0d);
+  --mark: color-mix(in srgb, rgb(var(--ground)) 40%, #0a0a0d);
+}
+
+/* Opening: the blog list row, larger */
+.post-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 320px;
+  margin-bottom: 1rem;
+}
+
+.post-head > :not(canvas) {
+  position: relative;
+  z-index: 1;
+  max-width: var(--copy, 100%);
+}
+
+.post-head h1 {
+  margin: 0.75rem 0 1.25rem;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.article-container .post-head .article-meta {
+  margin: 0;
+}
+
+.post-head .article-breadcrumbs {
+  margin: 0;
+}
+
+.post-picture {
+  position: absolute;
+  top: 0;
+  display: block;
+}
+
+body.home-page {
+  background-attachment: scroll;
+}
+
+body.home-page:has(.article-container > article)::before,
+:root[data-theme="dark"] body.home-page:has(.article-container > article)::before {
+  background: var(--accent);
+}
+
+.article-container article a {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.article-container article .article-breadcrumbs a {
+  text-decoration: none;
+}
+
+article li::marker {
+  color: var(--accent);
+}
+
+.article-container article :not(pre) > code {
+  background: var(--tint);
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+::selection {
+  background: var(--mark);
+  color: inherit;
+}
+
+/* Code */
+.mac-terminal {
+  padding-top: 2.5rem;
+  background: #16171d;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .mac-terminal {
+  background: #121319;
+  outline: 1px solid #24262f;
+  outline-offset: -1px;
+}
+
+.mac-terminal::before {
+  top: 0.9rem;
+  width: 10px;
+  height: 10px;
+  box-shadow: 17px 0 #ffbd2e, 34px 0 #27c93f;
+}
+
+.mac-terminal::after {
+  display: none;
+}
+
+.mac-terminal code {
+  padding-top: 0.35rem;
+  color: #eceef6;
+  line-height: 1.65;
+}
+
+.mac-terminal .c {
+  color: #9095a6;
+}
+
+.mac-terminal .s {
+  color: #a9d8a5;
+}
+
+.mac-terminal .o {
+  color: #b3bbf2;
+}
+
+.copy-code {
+  top: 0.2rem;
+}
+
+/* Tip, Note or Warning box */
+.tip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 2rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.tip > strong {
+  min-width: 4rem;
+  box-sizing: border-box;
+  padding: 1.1rem 1rem;
+  background: rgb(var(--ground));
+  color: #1a1a1a;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-subsection);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.article-container .tip p {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+}
+
+/* Read next */
+.read-next {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 160px;
+  margin: 4rem 0 3rem;
+}
+
+.article-container a.read-next {
+  text-decoration: none;
+}
+
+.read-next span {
+  position: relative;
+  z-index: 1;
+  max-width: var(--copy, 100%);
+}
+
+.read-next .label {
+  color: var(--color-meta);
+  font-size: var(--font-size-meta);
+}
+
+.read-next .title {
+  margin: 0.35rem 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-section);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.read-next:hover .title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+@media (max-width: 1240px) { .post-head h1 { font-size: 2.4rem; } }
+@media (max-width: 860px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  body.home-page {
+    background-position: calc(50vw - 20px) 0;
+  }
+
+  .article-container {
+    padding-top: 0;
+  }
+
+  .post-head {
+    display: block;
+    min-height: 0;
+    padding-top: 216px;
+  }
+
+  .post-head h1 {
+    font-size: 2.1rem;
+  }
+
+  .read-next {
+    display: block;
+    padding-top: 148px;
+  }
+
+  .read-next span {
+    display: block;
+  }
+
+  .tip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tip > strong {
+    padding: 0.45rem 1.25rem;
+    text-align: left;
+  }
+}
+/* Wide screens: the post sits in the middle of the space beside the menu.
+   Text keeps a readable width; code, tips and demos use the whole block. */
+@media (min-width: 1241px) {
+  :root {
+    --text: var(--max-content-width);
+    --block: min(1180px, (100vw - var(--sidebar-width)) * 0.8);
+  }
+
+  :root[data-reader-width="narrow"] {
+    --text: 600px;
+  }
+
+  :root[data-reader-width="wide"] {
+    --text: 860px;
+  }
+
+  :root .article-container.article-container {
+    max-width: none;
+    padding-inline: calc((100vw - var(--sidebar-width) - var(--block)) / 2);
+  }
+
+  article > :not(pre, .code-block, .tip, .post-demo, .post-head) {
+    max-width: var(--text);
+  }
+}

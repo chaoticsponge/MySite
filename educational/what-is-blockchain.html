@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 224 128 95">
 
 <head>
     <meta charset="UTF-8" />
@@ -51,6 +51,7 @@
     <link rel="stylesheet" href="/assets/fonts.css?v=20261229" />
     <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
     <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
     <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -147,6 +148,7 @@
     <div class="page-wrapper">
         <main class="article-container">
             <article>
+        <header class="post-head" data-picture="/assets/blog/what-is-blockchain.svg" data-seed="15" style="--ground: 224 128 95">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -157,6 +159,7 @@
 
                 <h1>What is the blockchain?</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published July 12, 2026 • Updated July 12, 2026</p>
+        </header>
                 <h2>A dummies guide</h2>
                 <p>
                     At its core, a blockchain is a shared record book.
@@ -314,10 +317,15 @@
                     try to force blockchain into everything, which is part of why it gets a bad reputation.
                 </p>
 
-                <br>
-                <p>Also read: <a href="/educational/zero-knowledge-proofs">Zero-Knowledge Proofs Explained</a> and <a href="/educational/us-economy-overview">How America spends without paying (yet)</a></p>
             </article>
-        </main>
+
+      <a class="read-next" href="/educational/zero-knowledge-proofs" data-picture="/assets/blog/zero-knowledge-proofs.svg" data-seed="10" style="--ground: 143 151 207">
+        <span class="label">Read next</span>
+        <span class="title">Zero-Knowledge Proofs Explained</span>
+        <span class="label">5 min read</span>
+      </a>
+
+    </main>
     </div>
 
     <script>
@@ -330,6 +338,7 @@
     <script src="/scripts/command-palette.js" defer></script>
     <script src="/scripts/article-reader.js" defer></script>
     <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/educational/what-is-blockchain" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

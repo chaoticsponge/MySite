@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 179 191 106">
 
 <head>
   <meta charset="UTF-8" />
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <meta name="description"
     content="A practical overview of Metasploit, what it is used for, how it fits into offensive security work, and why defenders still need to understand it." />
@@ -131,6 +132,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/metasploit.svg" data-seed="13" style="--ground: 179 191 106">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -142,6 +144,7 @@
         <h1>Understanding Metasploit: What It Is, What It Does, and Why It Still Matters</h1>
 
         <p class="article-meta">By Emmanuel Rodriguez • Published April 11, 2026</p>
+        </header>
 
         <p>
           Metasploit is one of the most recognizable frameworks in offensive security. It offers a structured way to
@@ -525,9 +528,12 @@ sessions -i 1
         </p>
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/shodan-beginner-guide">Learning Shodan Safely: Auditing Exposed Services in Your Own
-          Lab</a></p>
+      <a class="read-next" href="/blog/shodan-beginner-guide" data-picture="/assets/blog/shodan-beginner-guide.svg" data-seed="12" style="--ground: 141 187 214">
+        <span class="label">Read next</span>
+        <span class="title">Shodan Beginner Guide: Auditing Exposed Services in Your Own Lab</span>
+        <span class="label">7 min read</span>
+      </a>
+
     </main>
   </div>
 
@@ -542,6 +548,7 @@ sessions -i 1
   <script src="/scripts/article-reader.js" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/metasploit" defer></script>
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

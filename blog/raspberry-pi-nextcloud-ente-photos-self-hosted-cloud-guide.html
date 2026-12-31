@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 143 151 207">
 
 <head>
   <meta charset="UTF-8" />
@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-touch-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-touch-icon-60x60.png">
@@ -139,6 +140,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide.svg" data-seed="17" style="--ground: 143 151 207">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -149,10 +151,9 @@
 
 <h1>Self-Hosted Raspberry Pi Cloud: Nextcloud + Ente Photos Setup Guide</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published October 6, 2026 • Updated October 6, 2026</p>
+        </header>
 <p>This guide builds a private Raspberry Pi cloud with encrypted storage, Nextcloud for files, Ente Photos for encrypted photo backup, Caddy HTTPS, Cloudflare DNS, No-IP DDNS, automated backups, and basic hardening.</p>
-<blockquote>
-<p><strong>Security note:</strong> this setup exposes web services to the internet. Use strong passwords, enable 2FA, keep off-device backups, and never expose database, MinIO, or app container ports directly.</p>
-</blockquote>
+<aside class="tip"><strong>Warning</strong><p>This setup exposes web services to the internet. Use strong passwords, enable 2FA, keep off-device backups, and never expose database, MinIO, or app container ports directly.</p></aside>
 <h2>Requirements</h2>
 <ul>
 <li>Raspberry Pi 4 or newer, preferably 8 GB RAM.</li>
@@ -266,9 +267,7 @@ sudo usermod -aG docker &quot;$PI_USER&quot;
 <pre class="mac-terminal"><code class="language-bash">docker version
 docker compose version
 </code></pre>
-<blockquote>
-<p>Users in the <code>docker</code> group effectively have root access. Only add trusted admins.</p>
-</blockquote>
+<aside class="tip"><strong>Warning</strong><p>Users in the <code>docker</code> group effectively have root access. Only add trusted admins.</p></aside>
 <h2>5. Prepare Encrypted Storage</h2>
 <p>This erases both selected disks. Check the disk names carefully.</p>
 <pre class="mac-terminal"><code class="language-bash">lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,LABEL,MOUNTPOINTS,MODEL,SERIAL,TRAN
@@ -298,9 +297,7 @@ sudo mkdir -p \
   /srv/secure/backups/{db,config,logs}
 sudo chmod 700 /srv/secure /srv/secure/backups
 </code></pre>
-<blockquote>
-<p>This pool is encrypted, but it is not a backup. If either drive fails, data loss is possible. Keep off-device backups.</p>
-</blockquote>
+<aside class="tip"><strong>Warning</strong><p>This pool is encrypted, but it is not a backup. If either drive fails, data loss is possible. Keep off-device backups.</p></aside>
 <p>Configure unlock and mount on boot.</p>
 <pre class="mac-terminal"><code class="language-bash">DISK_A_UUID=$(sudo blkid -s UUID -o value &quot;$DISK_A&quot;)
 DISK_B_UUID=$(sudo blkid -s UUID -o value &quot;$DISK_B&quot;)
@@ -1061,8 +1058,12 @@ findmnt /srv/secure
 
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/git4dummies">Git commands for beginners</a> and <a href="/blog/gitea-setup">Self-hosting Git using Gitea on Raspberry Pi</a></p>
+      <a class="read-next" href="/blog/git4dummies" data-picture="/assets/blog/git4dummies.svg" data-seed="1" style="--ground: 224 128 95">
+        <span class="label">Read next</span>
+        <span class="title">Git Commands for Beginners: A Practical Push, Pull and Branch Guide</span>
+        <span class="label">4 min read</span>
+      </a>
+
     </main>
   </div>
 
@@ -1077,6 +1078,7 @@ findmnt /srv/secure
   <script src="/scripts/article-reader.js" defer></script>
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/raspberry-pi-nextcloud-ente-photos-self-hosted-cloud-guide" defer></script>
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>

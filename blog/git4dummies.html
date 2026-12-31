@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="--ground: 224 128 95">
 
 <head>
   <meta charset="UTF-8" />
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/assets/globalstyles.css?v=20261229" />
   <link rel="stylesheet" href="/assets/articlestyle.css?v=20261229" />
   <link rel="stylesheet" href="/assets/copycode.css?v=20261230" />
+  <link rel="stylesheet" href="/assets/post.css?v=20261231" />
 
   <meta name="description"
     content="Git commands cheat sheet for beginners that helps you push stable versions, undo mistakes, manage branches, and connect to GitHub or GitLab quickly." />
@@ -143,6 +144,7 @@
   <div class="page-wrapper">
     <main class="article-container">
       <article>
+        <header class="post-head" data-picture="/assets/blog/git4dummies.svg" data-seed="1" style="--ground: 224 128 95">
         <nav class="article-breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a>
           <span aria-hidden="true">/</span>
@@ -152,6 +154,7 @@
         </nav>
         <h1>Git Commands for Beginners: Push, Pull and Manage Branches</h1>
         <p class="article-meta">By Emmanuel Rodriguez • Published November 4, 2025</p>
+        </header>
         <p>
           Quick, copy-pasteable commands for beginners to save a stable file (e.g. index.html), connect to a remote,
           push, and recover from common mistakes. Mainly for me to refer to until it becomes muscle memory. Install Git
@@ -179,14 +182,14 @@ git status
 git log --oneline (shows commit IDs and messages)
 
 # --- Staging & Committing ---
-git add <file>
+git add &lt;file&gt;
 git commit -m "Message"
-git reset HEAD <file> (to unstage a file)
+git reset HEAD &lt;file&gt; (to unstage a file)
 
 # --- Branching & Merging ---
 git branch
-git checkout <branch>
-git merge <branch>
+git checkout &lt;branch&gt;
+git merge &lt;branch&gt;
 
 # --- Remote Repositories ---
 git remote -v (to view remotes)
@@ -197,9 +200,9 @@ git push (to push current branch)
 # --- Undo & Recovery ---
 git reset --soft HEAD~1 (to undo last commit, keep changes)
 git reset --hard HEAD~1 (to undo last commit, discard changes)
-git revert <commit-id> (lets you undo a bad commit)
-git checkout -- <file> (to discard changes in a file)
-git restore <file>
+git revert &lt;commit-id&gt; (lets you undo a bad commit)
+git checkout -- &lt;file&gt; (to discard changes in a file)
+git restore &lt;file&gt;
 
 # --- Ignore & Cleanup ---
 echo "node_modules/" >> .gitignore (to ignore node_modules)
@@ -344,8 +347,11 @@ git clone https://github.com/username/repo.git
 
       </article>
 
-      <br>
-      <p>Also read: <a href="/blog/tryhackme-guide">How to learn cybersecurity with TryHackMe</a></p>
+      <a class="read-next" href="/blog/tryhackme-guide" data-picture="/assets/blog/tryhackme-guide.svg" data-seed="4" style="--ground: 211 148 171">
+        <span class="label">Read next</span>
+        <span class="title">How I Used TryHackMe to Learn Cybersecurity</span>
+        <span class="label">4 min read</span>
+      </a>
 
     </main>
   </div>
@@ -362,6 +368,7 @@ git clone https://github.com/username/repo.git
   <script src="/scripts/analytics.js?v=ae1003547f80" data-endpoint="https://emstat-analytics.kzh25czfpq.workers.dev/analytics" data-page="/blog/git4dummies" defer></script>
 
   <script src="/scripts/copy-code.js?v=20261230" defer></script>
+  <script src="/scripts/post-design.js?v=20261231" defer></script>
 </body>
 
 </html>
