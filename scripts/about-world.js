@@ -761,6 +761,11 @@
   window.addEventListener("scroll", readScroll, { passive: true });
   document.addEventListener("visibilitychange", request);
   new ResizeObserver(resize).observe(canvas);
+  // about.css pins each text by its height, so long ones show their last line
+  const heights = new ResizeObserver((entries) => {
+    entries.forEach(({ target }) => target.style.setProperty("--text-height", `${target.offsetHeight}px`));
+  });
+  sections.forEach((section) => heights.observe(section.querySelector(".stop-text")));
   resize();
   now = goal;
   night = root.dataset.theme === "dark" ? 1 : 0;

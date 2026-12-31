@@ -29,12 +29,16 @@
 }
 
 .stop:last-child {
-  height: 100vh;
+  height: auto;
+  min-height: 100vh;
 }
 
 .stop-text {
   position: sticky;
   top: 0;
+  /* text taller than the window pins once its last line is in view */
+  top: min(0px, calc(100vh - var(--text-height, 0px)));
+  top: min(0px, calc(100svh - var(--text-height, 0px)));
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -163,6 +167,7 @@
     min-height: 100svh;
     padding: 46svh var(--side-padding) calc(5.5rem + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(to top, var(--color-bg) 50%, transparent 66%);
+    background: linear-gradient(to bottom, transparent 34svh, var(--color-bg) 50svh);
     box-shadow: 0 5rem 0 var(--color-bg); /* covers the gap while the toolbar slides away */
   }
 

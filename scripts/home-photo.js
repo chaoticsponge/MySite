@@ -31,8 +31,15 @@
   let index = 0;
   try {
     index = (Number(localStorage.getItem(KEY)) || 0) % PHOTOS.length;
-    localStorage.setItem(KEY, String((index + 1) % PHOTOS.length)); // a new photo each visit
   } catch (e) {}
+  saveNext();
+
+  // The next visit starts on the photo after the one on screen
+  function saveNext() {
+    try {
+      localStorage.setItem(KEY, String((index + 1) % PHOTOS.length));
+    } catch (e) {}
+  }
 
   let cols = 0;
   let rows = 0;
@@ -209,6 +216,7 @@
 
   function nextPhoto() {
     index = (index + 1) % PHOTOS.length;
+    saveNext();
     photoFor = -1;
     loadColours();
   }
