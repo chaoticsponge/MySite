@@ -33,7 +33,8 @@
     { x: 158, z: -4, span: 50, wide: 42, look: 12, turn: 22 },
     { x: 214, z: 6, span: 70, wide: 38, look: 23.5, turn: 36 },
     { x: 270, z: -2, span: 84, wide: 44, look: 29, turn: 26 },
-    { x: 322, z: 2, span: 30, wide: 30, look: 6.5, turn: 30 },
+    { x: 324, z: 3, span: 38, wide: 38, look: 5.5, turn: 34 },
+    { x: 378, z: -2, span: 30, wide: 30, look: 6.5, turn: 28 },
   ];
   const PLAIN = 0, WINDOWS = 1, LAMP = 2, WATER = 3, SCREEN = 4, TERMINAL = 5;
 
@@ -259,6 +260,52 @@
       box(7.9, 2.2, -1.6, 0.7, 2.2, 0.7, c);
       box(7.9, 4, -1.7, 1.5, 0.8, 0.9, c);
     },
+    function learningLab() {
+      tallest = 13;
+      island(-17, 18, -19, 7, "#8fae6b", "#9a7653", 8);
+      // An open classroom
+      box(-13, 0, -16, 27, 0.3, 14, "#e2c69a");
+      tower(-13, 0.3, -17, 27, 10, 1, "#f1e7d3", PLAIN);
+      tower(-14, 0.3, -17, 1, 10, 8, "#f1e7d3", WINDOWS);
+      box(-14, 10.3, -17, 28, 0.7, 1.2, "#4f8f7a");
+      box(-14, 10.3, -15.8, 1.2, 0.7, 6.8, "#4f8f7a");
+      box(-4.5, 3.4, -16, 11, 6, 0.3, "#24252c");
+      box(-4.1, 3.8, -15.7, 10.2, 5.2, 0.1, "#8dbbd6", SCREEN, 0.95);
+      // A planning board covered in notes
+      box(-12, 3.4, -16, 6, 5.6, 0.3, "#fbfaf6");
+      const notes = ["#e8b84a", "#d394ab", "#7fb39a", "#e0805f", "#8dbbd6"];
+      for (let i = 0; i < 12; i += 1) {
+        if (random(i + 70) > 0.2) box(-11.6 + (i % 4) * 1.4, 7.4 - Math.floor(i / 4) * 1.6, -15.7, 1, 1, 0.1, notes[i % 5], PLAIN, 0.7 + i * 0.02);
+      }
+      // Students at their desks
+      const shirts = ["#e0805f", "#8f97cf", "#e8b84a", "#d394ab", "#7fb39a", "#8dbbd6"];
+      for (let i = 0; i < 6; i += 1) {
+        const x = -10.5 + (i % 3) * 5.4, z = -12.4 + Math.floor(i / 3) * 5;
+        person(x + 1.4, 0.3, z - 0.9, shirts[i], ["#2b2320", "#4a3426", "#1f1d22"][i % 3]);
+        box(x, 1.7, z, 3.8, 0.3, 1.8, "#c99a62");
+        [0.1, 3.3].forEach((leg) => box(x + leg, 0.3, z + 0.7, 0.4, 1.4, 0.4, "#55575f"));
+        box(x + 1.2, 2, z + 0.3, 1.5, 0.12, 0.9, "#b9bec6");
+        box(x + 1.2, 2.1, z + 1.1, 1.5, 0.9, 0.12, "#b9bec6");
+      }
+      // Automations: a robot arm loading a conveyor belt
+      box(8, 0.3, -9.4, 9, 1.3, 2.6, "#33343c");
+      box(8, 1.6, -9.2, 9, 0.2, 2.2, "#55575f");
+      [8.6, 11, 13.4].forEach((x, i) => box(x, 1.8, -8.8, 1.4, 1.4, 1.4, notes[i], PLAIN, 0.75 + i * 0.06));
+      box(14.4, 0.3, -13.4, 2.4, 1.2, 2.4, "#474a54");
+      box(15.1, 1.5, -12.7, 1, 5, 1, "#e0805f");
+      box(15, 6.3, -12.8, 1.2, 1, 5, "#e0805f");
+      box(15.3, 4.6, -8.6, 0.6, 1.8, 0.6, "#474a54");
+      box(14.9, 3.2, -8.9, 1.4, 1.4, 1.4, "#8dbbd6", PLAIN, 0.95);
+      box(15.2, 7.3, -12.6, 0.8, 0.6, 0.8, "#7fd08a", LAMP);
+      // Bunting for the next event
+      [-13.6, 13.4].forEach((x) => tower(x, 0, -3, 0.5, 11, 0.5, "#f2f2ee", PLAIN, 1));
+      for (let i = 0; i < 14; i += 1) {
+        const drop = 10.6 - Math.sin((i + 0.5) / 14 * Math.PI) * 1.8;
+        box(-13.1 + i * 1.9, drop, -2.85, 1.9, 0.15, 0.15, "#f2f2ee", PLAIN, 0.9);
+        box(-12.7 + i * 1.9, drop - 1.1, -2.85, 1.1, 1.1, 0.15, notes[i % 5], PLAIN, 0.92 + random(i) * 0.06);
+      }
+      tree(-15, -4, 4);
+    },
     function now() {
       tallest = 13;
       island(-16, 17, -18, 8, "#d8b98d", "#a98258", 7);
@@ -391,7 +438,7 @@
           glow = 0.55 + 0.4 * night; shine = c;
         } else if (kind == 5.0) { // a terminal typing
           vec2 q = vec2(spot.x, 12.6 - spot.y); float row = floor(q.y / 0.95);
-          float start = floor(spot.x / 18.0) * 0.0; float x = q.x - floor(q.x / 1000.0) * 1000.0 - (322.0 - 7.2);
+          float start = floor(spot.x / 18.0) * 0.0; float x = q.x - floor(q.x / 1000.0) * 1000.0 - (378.0 - 7.2);
           float len = 3.0 + hash(vec3(row, 4.0, 2.0)) * 10.0;
           float typed = 20.0 + mod(time * 9.0, 110.0) - row * 11.0;
           float ink = step(0.0, x) * step(x, min(len, typed)) * step(0.3, fract(q.y / 0.95)) * step(fract(q.y / 0.95), 0.75);
