@@ -130,7 +130,13 @@ article li::marker {
   top: 0.2rem;
 }
 
-/* Tip, Note or Warning box */
+/* Small print under a guide's intro */
+.article-container .post-note {
+  color: var(--color-meta);
+  font-size: var(--font-size-meta);
+}
+
+/* Tip box */
 .tip {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

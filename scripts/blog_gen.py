@@ -23,7 +23,7 @@ DEFAULT_AUTHOR = "Emmanuel Rodriguez"
 WORDS_PER_MINUTE = 200
 # Folders whose posts use the shared design in assets/post.css
 DESIGN_FOLDERS = ("blog", "educational")
-POST_STYLE = '<link rel="stylesheet" href="/assets/post.css?v=20261231" />'
+POST_STYLE = '<link rel="stylesheet" href="/assets/post.css?v=20261231b" />'
 POST_SCRIPT = '<script src="/scripts/post-design.js?v=20261231" defer></script>'
 FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Emmanuel Rodriguez\'s blog" href="/feed.xml" />'
 SECTION_LABELS = {
